@@ -23,12 +23,12 @@ body{background:radial-gradient(1200px 700px at 80% -10%,#4a2272 0,transparent 6
 #qinfo{display:inline-block;padding:.9vh 1.6vw;border-radius:5vh;background:rgba(255,255,255,.1);border:1px solid rgba(255,210,122,.5);color:#ffd27a;font-size:2.2vh;font-weight:900}
 .main{flex:1;display:flex;flex-direction:column;min-width:0;min-height:0}
 .main h1{margin:0 0 1.2vh;font-size:6.2vh;font-weight:900;line-height:1.1;background:linear-gradient(#fff,#ffe2b0 55%,#ffb04a);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 .4vh 1.4vh rgba(255,150,60,.5))}
-.grid{flex:1;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr);gap:2vh 1.6vw;min-height:0;padding:1vh}
+.grid{flex:1;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(2,1fr);gap:2vh 1.6vw;min-height:0;padding:1vh}
 .card{position:relative;border-radius:2.4vh;overflow:hidden;border:.3vh solid rgba(255,255,255,.22);background:#1a1030;box-shadow:0 1vh 3vh rgba(0,0,0,.45);display:flex;flex-direction:column;min-height:0;transition:transform .18s,box-shadow .18s,border-color .18s}
 .card img{flex:1;min-height:0;width:100%;object-fit:cover;display:block}
-.card .t{flex:none;padding:1.1vh 1.2vw;background:linear-gradient(0deg,#1a0f30,#2a1650);font-size:2.9vh;font-weight:900;display:flex;justify-content:space-between;align-items:center}
+.card .t{flex:none;padding:1vh .8vw;background:linear-gradient(0deg,#1a0f30,#2a1650);font-size:2.5vh;font-weight:900;display:flex;justify-content:space-between;align-items:center}
 .card .t small{font-size:2vh;color:#ffd27a;font-weight:800}
-.card .n{position:absolute;top:.6vh;right:1vw;font-size:4.6vh;font-weight:900;color:transparent;-webkit-text-stroke:.2vh rgba(255,255,255,.75)}
+.card .n{position:absolute;top:.4vh;right:.7vw;font-size:3.8vh;font-weight:900;color:transparent;-webkit-text-stroke:.2vh rgba(255,255,255,.75)}
 .card.sel{transform:scale(1.045);border-color:#7fe8ff;box-shadow:0 0 5vh rgba(127,232,255,.75),0 1vh 3vh rgba(0,0,0,.5);z-index:2}
 .card.sel .t{background:linear-gradient(0deg,#0e4a66,#1b7aa0)}
 .keys{flex:none;text-align:center;font-size:2.3vh;font-weight:800;color:#cfe;padding-top:.8vh}
@@ -2360,6 +2360,7 @@ var qrcode = function() {
 </script>
 <script>(function(){
 var GAMES=[
+ {k:'camel',f:'camel-race.html',n:'سباق الجِمال',t:'سباق',c:'camel',h:'اضغط ✕ بسرعة لتركض · ▲ للدفعة السريعة'},
  {k:'hope',f:'hope-probe.html',n:'مسبار الأمل',t:'فضاء',c:'hope',h:'حرّك الأسهم لتفادي الكويكبات · اجمع الطاقة'},
  {k:'diver',f:'pearl-diver.html',n:'غوّاص اللؤلؤ',t:'بحر',c:'diver',h:'حرّك الأسهم للسباحة · ✕ للاندفاع'},
  {k:'golden',f:'golden-hole.html',n:'الحفرة الذهبية',t:'تركيز',c:'golden',h:'اضغط ✕ لتصويب الكرة في اللحظة المناسبة'},
@@ -2392,7 +2393,7 @@ function connect(){
  ws.onclose=function(){open=false;setTimeout(connect,1500)};ws.onerror=function(){try{ws.close()}catch(e){}};
 }
 /* state */
-var order=[],nums={},nextNum=1,game=null,overAt=0,lastIn=Date.now(),toastT=0,sel=0,held={},sentSpace=false,exitArm=0;
+var COLS=4,order=[],nums={},nextNum=1,game=null,overAt=0,lastIn=Date.now(),toastT=0,sel=0,held={},sentSpace=false,exitArm=0;
 var fr=$('game');
 function broadcast(){emit('tv.state',{a:order[0]||null,q:order.slice(1),g:game?game.k:null,h:game?game.h:'',gn:game?game.n:'',ov:!!overAt,n:nums});ui()}
 function toast(t,s){$('toast').innerHTML='<span>'+t+'</span>';toastT=Date.now()+(s||3000)}
@@ -2424,7 +2425,7 @@ function vis(d,id){var e=d&&d.getElementById(id);if(!e)return false;try{var w=d.
 function pressA(down){
  var d=fdoc();if(!d)return;
  if(down){
-  var b=null;if(vis(d,'over'))b=d.getElementById('again');else if(vis(d,'start'))b=d.getElementById('go');
+  var b=null;if(vis(d,'over')||vis(d,'end'))b=d.getElementById('again');else if(vis(d,'start'))b=d.getElementById('go');else if(vis(d,'menu'))b=d.getElementById('solo');
   var po=d.getElementById('__pzo');if(po&&po.classList.contains('on'))b=d.getElementById('__pzr');
   if(b){b.click();return}
   key('keydown',' ');sentSpace=true}
@@ -2433,7 +2434,7 @@ function pressA(down){
 function onKey(k,down){
  if(!game){
   if(!down)return;var n=GAMES.length,t=sel;
-  if(k==='ArrowRight')t=sel-1;else if(k==='ArrowLeft')t=sel+1;else if(k==='ArrowUp')t=sel-3;else if(k==='ArrowDown')t=sel+3;
+  if(k==='ArrowRight')t=sel-1;else if(k==='ArrowLeft')t=sel+1;else if(k==='ArrowUp')t=sel-COLS;else if(k==='ArrowDown')t=sel+COLS;
   else if(k==='A'){loadGame(sel);return}
   if(t>=0&&t<n&&t!==sel){sel=t;ui()}return}
  if(k==='A'){pressA(down);return}
@@ -2454,7 +2455,7 @@ setInterval(function(){
  if(toastT&&now>toastT){$('toast').innerHTML='';toastT=0}
  if(game){
   var w=fwin(),isOver=false;
-  if(w){try{var p=w.location.pathname;if(/\/(index\.html)?$/.test(p)||/\/index\.html$/.test(p)){unload();return}isOver=vis(w.document,'over')}catch(e){}}
+  if(w){try{var p=w.location.pathname;if(/\/(index\.html)?$/.test(p)||/\/index\.html$/.test(p)){unload();return}isOver=vis(w.document,'over')||vis(w.document,'end')}catch(e){}}
   if(isOver&&!overAt){overAt=now;lastBuzz=0;overBuzz();broadcast()}else if(!isOver&&overAt){overAt=0;broadcast()}
   if(overAt&&order.length>1){var left=Math.ceil((10000-(now-overAt))/1000);if(left>0)toast('التالي: لاعب '+nums[order[1]]+' بعد '+left+' ث',1200);else rotate()}
  }
