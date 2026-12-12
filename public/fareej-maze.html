@@ -1,6 +1,44 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
-<head>
+<head><script id="__pz">(function(){
+var realRaf=window.requestAnimationFrame.bind(window),pnow=performance.now.bind(performance),dnow=Date.now.bind(Date),paused=false,t0=0,off=0,q=[],ACs=[];
+performance.now=function(){return pnow()-off-(paused?pnow()-t0:0)};
+Date.now=function(){return dnow()-off-(paused?pnow()-t0:0)};
+window.requestAnimationFrame=function(cb){if(paused){q.push(cb);return 0}return realRaf(function(t){cb(t-off)})};
+['AudioContext','webkitAudioContext'].forEach(function(n){var O=window[n];if(!O)return;window[n]=class extends O{constructor(a){super(a);ACs.push(this)}}});
+function setPaused(p){
+  if(p===paused)return;
+  if(p){paused=true;t0=pnow();ACs.forEach(function(c){try{c.suspend()}catch(e){}})}
+  else{off+=pnow()-t0;paused=false;ACs.forEach(function(c){try{c.resume()}catch(e){}});var l=q;q=[];l.forEach(function(cb){realRaf(function(t){cb(t-off)})})}
+}
+window.__setPaused=setPaused;
+var IDS=['menu','lobby','end','start','over'];
+function vis(e){if(!e||e.hidden)return false;var s=getComputedStyle(e);return s.display!=='none'&&s.visibility!=='hidden'&&e.getClientRects().length>0}
+function init(){
+  var st=document.createElement('style');
+  st.textContent='#__pzb{position:fixed;left:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 100px);width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.45);background:rgba(10,14,34,.72);color:#fff;font:17px/40px sans-serif;text-align:center;padding:0;cursor:pointer;z-index:9990;display:none;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}'
+  +'#__pzo{position:fixed;inset:0;z-index:99999;display:none;align-items:center;justify-content:center;background:rgba(4,6,20,.74);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);direction:rtl;font-family:Cairo,Tahoma,sans-serif}'
+  +'#__pzo.on{display:flex}#__pzo .c{width:min(86vw,340px);padding:22px 20px 18px;border-radius:24px;text-align:center;color:#fff;background:linear-gradient(160deg,rgba(40,30,80,.92),rgba(10,14,34,.95));border:1px solid rgba(255,210,122,.5);box-shadow:0 24px 70px rgba(0,0,0,.6)}'
+  +'#__pzo h3{margin:0 0 4px;font-size:26px;font-weight:900;color:#ffe08a}#__pzo p{margin:0 0 14px;font-size:14px;opacity:.85}'
+  +'#__pzo button{display:block;width:100%;margin:8px 0 0;padding:12px;border:0;border-radius:14px;font:900 18px Cairo,Tahoma,sans-serif;cursor:pointer}'
+  +'#__pzo .r{color:#2a1800;background:linear-gradient(#ffeaa8,#ffb23e);box-shadow:0 4px 0 #a8690f}#__pzo .h{color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35)}';
+  document.head.appendChild(st);
+  var b=document.createElement('button');b.id='__pzb';b.setAttribute('aria-label','إيقاف مؤقت');b.textContent='⏸';
+  var o=document.createElement('div');o.id='__pzo';
+  o.innerHTML='<div class="c"><h3>توقّف مؤقت</h3><p>اللعبة متوقفة، خذ راحتك</p><button class="r" id="__pzr">▶ متابعة اللعب</button><button class="h" id="__pzh">⌂ الصفحة الرئيسية</button></div>';
+  document.body.appendChild(b);document.body.appendChild(o);
+  function open(){o.classList.add('on');setPaused(true)}
+  function close(){o.classList.remove('on');setPaused(false)}
+  b.addEventListener('pointerdown',function(e){e.stopPropagation()});
+  b.addEventListener('click',function(e){e.stopPropagation();open()});
+  o.querySelector('#__pzr').onclick=close;
+  o.querySelector('#__pzh').onclick=function(){location.href='index.html'};
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'||e.key==='p'||e.key==='P'){if(b.style.display==='block'||o.classList.contains('on')){e.stopPropagation();o.classList.contains('on')?close():open()}}},true);
+  setInterval(function(){if(o.classList.contains('on'))return;var any=false;IDS.forEach(function(i){if(vis(document.getElementById(i)))any=true});b.style.display=any?'none':'block'},300);
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();</script>
+
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>متاهة الفريج</title>
