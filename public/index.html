@@ -28,7 +28,6 @@ h1{margin:12px 0 6px;font-size:clamp(38px,7.4vw,84px);line-height:1.15;font-weig
 .grid>.card{flex:0 0 calc((100% - var(--g)*(var(--n) - 1))/var(--n))}
 @media(min-width:720px){.grid{--n:2}}
 @media(min-width:1060px){.grid{--n:3}}
-@media(min-width:1780px){.grid{--n:5}}
 .card{--ac:#ffd27a;position:relative;display:flex;flex-direction:column;text-decoration:none;color:inherit;border-radius:28px;overflow:hidden;background:linear-gradient(170deg,rgba(255,255,255,.11),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 18px 50px rgba(0,0,0,.4);transform-style:preserve-3d;transition:transform .25s ease,box-shadow .3s,border-color .3s;opacity:0;animation:in .8s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--i)*.12s + .15s)}
 @keyframes in{from{opacity:0;transform:translateY(34px) scale(.97)}to{opacity:1;transform:none}}
 .card:hover,.card:focus-visible{border-color:var(--ac);box-shadow:0 26px 70px rgba(0,0,0,.55),0 0 0 1px var(--ac),0 0 46px -6px var(--ac);outline:none}
@@ -68,7 +67,7 @@ h1{margin:12px 0 6px;font-size:clamp(38px,7.4vw,84px);line-height:1.15;font-weig
   <section class="hero">
     <div class="badge"><i></i>مهرجان دبي · ركن الألعاب</div>
     <h1>ألعاب المهرجان</h1>
-    <p class="sub">خمس ألعاب من قلب دبي… اختر لعبتك وابدأ التحدّي الآن</p>
+    <p class="sub">ست ألعاب من قلب دبي… اختر لعبتك وابدأ التحدّي الآن</p>
   </section>
   <main class="grid">
     <a class="card" href="camel-race.html" style="--i:0;--ac:#ffb347">
@@ -90,6 +89,10 @@ h1{margin:12px 0 6px;font-size:clamp(38px,7.4vw,84px);line-height:1.15;font-weig
     <a class="card" href="cups-game.html" style="--i:4;--ac:#e8b04a">
       <div class="cover"><img src="covers/cups.jpg" alt="لعبة الكؤوس" width="1200" height="750"><span class="num">05</span><div class="tags"><b class="a">فردي</b><b>تركيز وذاكرة</b></div><div class="play">▶</div></div>
       <div class="body"><h2>لعبة الكؤوس</h2><p>أين الكرة؟ راقب الكؤوس الثلاثة وهي تتبادل أماكنها بسرعة متزايدة، ثم اختر الكأس الصحيح. اختبر تركيزك!</p><div class="cta">العب الآن <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></div></div>
+    </a>
+    <a class="card" href="memory-match.html" style="--i:5;--ac:#c79bff">
+      <div class="cover"><img src="covers/memory.jpg" alt="لعبة الذاكرة" width="1200" height="750"><span class="num">06</span><div class="tags"><b class="a">فردي</b><b>ذاكرة وسرعة</b></div><div class="play">▶</div></div>
+      <div class="body"><h2>لعبة الذاكرة</h2><p>اقلب بطاقتين في كل محاولة وابحث عن الصورتين المتطابقتين من تراث دبي، واكتشف أكبر عدد من الأزواج خلال 60 ثانية.</p><div class="cta">العب الآن <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></div></div>
     </a>
   </main>
   <footer class="foot">
