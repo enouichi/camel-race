@@ -2396,7 +2396,12 @@ function connect(){
 }
 /* state */
 var COLS=5,order=[],nums={},nextNum=1,game=null,overAt=0,lastIn=Date.now(),toastT=0,sel=0,held={},sentSpace=false,exitArm=0;
-var fr=$('game');
+var fr=$('game'),AX=0,AY=0,navAt={x:0,y:0};
+function navStep(ax,v){var n=GAMES.length,t=sel;if(ax==='x')t=v>0?sel-1:sel+1;else t=v>0?sel+COLS:sel-COLS;if(t>=0&&t<n&&t!==sel){sel=t;ui()}}
+setInterval(function(){if(game||!order.length)return;var now=Date.now();[['x',AX],['y',AY]].forEach(function(p){var k=p[0],v=p[1],m=Math.abs(v);
+ if(m<.42){navAt[k]=0;return}
+ if(!navAt[k]){navAt[k]=now+380;return}
+ if(now>=navAt[k]){navStep(k,v);navAt[k]=now+Math.round(380-(380-80)*Math.pow(Math.min(1,(m-.42)/.58),.8))}})},30);
 function broadcast(){emit('tv.state',{a:order[0]||null,q:order.slice(1),g:game?game.k:null,h:game?game.h:'',gn:game?game.n:'',ov:!!overAt,n:nums});ui()}
 function toast(t,s){$('toast').innerHTML='<span>'+t+'</span>';toastT=Date.now()+(s||3000)}
 function ui(){
@@ -2419,7 +2424,7 @@ function overBuzz(win){buzzTo([90,60,90,60,260])}
 function fwin(){try{return fr.contentWindow&&fr.contentWindow.document?fr.contentWindow:null}catch(e){return null}}
 function fdoc(){var w=fwin();return w?w.document:null}
 function loadGame(i){var g=GAMES[i];if(!g)return;game=g;overAt=0;fr.hidden=false;fr.onload=function(){var w=fwin();if(w)installHap(w)};fr.src=g.f;$('menu').hidden=true;releaseAll();exitArm=0;broadcast();toast(g.h,5000)}
-function unload(){game=null;overAt=0;fr.hidden=true;fr.src='about:blank';$('menu').hidden=false;releaseAll();broadcast()}
+function unload(){navAt.x=navAt.y=0;game=null;overAt=0;fr.hidden=true;fr.src='about:blank';$('menu').hidden=false;releaseAll();broadcast()}
 function rotate(){if(!order.length)return;order.shift();unload();lastIn=Date.now();if(order.length)toast('الدور الآن: لاعب '+nums[order[0]],4000);broadcast()}
 function key(type,k){var w=fwin();if(!w)return;var code={' ':'Space','Shift':'ShiftLeft','Control':'ControlLeft'}[k]||k;try{w.document.body.dispatchEvent(new w.KeyboardEvent(type,{key:k,code:code,bubbles:true,cancelable:true}))}catch(e){}}
 function releaseAll(){try{var rw=fwin();if(rw&&typeof rw.__analog==='function')rw.__analog(0,0)}catch(e){}Object.keys(held).forEach(function(k){key('keyup',k)});held={};if(sentSpace){key('keyup',' ');sentSpace=false}}
@@ -2453,7 +2458,7 @@ function onMsg(topic,d){
  if(d.id!==order[0])return;
  lastIn=Date.now();
  if(topic==='r.k')onKey(String(d.k||'').slice(0,12),!!d.d);
- else if(topic==='r.a'&&game){var aw=fwin();if(aw&&typeof aw.__analog==='function'){try{aw.__analog(+d.x||0,+d.y||0)}catch(e){}}}
+ else if(topic==='r.a'){AX=+d.x||0;AY=+d.y||0;if(game){var aw=fwin();if(aw&&typeof aw.__analog==='function'){try{aw.__analog(AX,AY)}catch(e){}}}}
 }
 setInterval(function(){
  var now=Date.now();

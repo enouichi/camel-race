@@ -154,7 +154,7 @@ var score=0,hits=0,miss=0,esc=0,combo=0,bestCombo=0,startT=0,endT=0,lastSpawn=0,
 var best=0;try{best=+localStorage.getItem('gazBest')||0}catch(e){}
 var parts=[],pops=[],mallets=[],kb=false,cur=4,kbT=0,shake=0,flash=0;
 var an={x:0,y:0},analogMode=false,ptr={x:0,y:0,over:null,t:0};
-window.__analog=function(x,y){an.x=x;an.y=y;if(x||y){analogMode=true;if(!ptr.x){ptr.x=W/2;ptr.y=H*.55}}};
+window.__analog=function(x,y){an.x=x;an.y=y;if(x||y){analogMode=true;if(!ptr.x&&holes[4]){ptr.x=holes[4].x;ptr.y=holes[4].y-U*.5}}};
 var muted=false;try{muted=localStorage.getItem('gazMute')==='1'}catch(e){}
 
 /* ================= audio ================= */
@@ -484,13 +484,15 @@ function update(dt){
  for(i=mallets.length-1;i>=0;i--){if(tNow-mallets[i].t>260)mallets.splice(i,1)}
  if(analogMode&&(state==='play'||state==='count')){
   var m=Math.hypot(an.x,an.y);
-  if(m>.001){var spd=Math.max(W,H)*1.25*Math.pow(m,1.7)/1000;ptr.x+=an.x/m*spd*dt;ptr.y+=an.y/m*spd*dt}
-  var top2=Math.max(92,H*.12),bot2=H-48;ptr.x=clamp(ptr.x,W*.03,W*.97);ptr.y=clamp(ptr.y,top2,bot2);
+  var bx0=holes[0].x-U*.62,bx1=holes[2].x+U*.62,by0=holes[0].y-U*1.15,by1=holes[6].y+U*.15;
+  if(m>.001){var spd=(bx1-bx0)*1.5*Math.pow(m,1.5)/1000;ptr.x+=an.x/m*spd*dt;ptr.y+=an.y/m*spd*dt*1.1}
+  ptr.x=clamp(ptr.x,bx0,bx1);ptr.y=clamp(ptr.y,by0,by1);
   // gentle aim-assist for kids: when moving slowly, drift toward a gazelle that is popped up
   var bestD=1e9,bt=null;
   for(var q2=0;q2<9;q2++){var hh2=holes[q2];if(hh2.st==='up'&&!hh2.hit){var hv=height(hh2);if(hv>.4){var tx2=hh2.x,ty2=hh2.y-U*hh2.s*.72*hv,dd2=Math.hypot(ptr.x-tx2,ptr.y-ty2);if(dd2<bestD){bestD=dd2;bt={x:tx2,y:ty2,h:hh2}}}}}
   ptr.over=(bt&&bestD<U*.5)?bt.h:null;
-  if(bt&&bestD<U*1.0&&m<.6){var pull=(1-bestD/(U*1.0))*(1-m/.6)*dt*.004;ptr.x+=(bt.x-ptr.x)*pull*6;ptr.y+=(bt.y-ptr.y)*pull*6}
+  if(bt&&bestD<U*1.1&&m<.7){var pull=(1-bestD/(U*1.1))*(1-m/.7)*dt*.005;ptr.x+=(bt.x-ptr.x)*pull*6;ptr.y+=(bt.y-ptr.y)*pull*6}
+  else if(m<.35){var nh=null,nd=1e9;holes.forEach(function(h3){var d3=Math.hypot(ptr.x-h3.x,ptr.y-(h3.y-U*.5));if(d3<nd){nd=d3;nh=h3}});if(nh&&nd<U*.8){var p2=(1-m/.35)*dt*.0016;ptr.x+=(nh.x-ptr.x)*p2*6;ptr.y+=((nh.y-U*.5)-ptr.y)*p2*6}}
  }
  shake*=.88;flash*=.9;
 }
@@ -660,7 +662,7 @@ function renderChips(){
  $('lvname').textContent='المستوى '+(lvIdx+1)+' — '+TH.n+' · الهدف: '+LV().target+' غزالاً';
  $('go').textContent='ابدأ المستوى '+(lvIdx+1);
 }
-function reset(){ptr.x=W/2;ptr.y=H*.55;ptr.over=null;score=hits=miss=esc=combo=bestCombo=0;speedMsg1=speedMsg2=0;parts.length=pops.length=mallets.length=0;
+function reset(){if(holes[4]){ptr.x=holes[4].x;ptr.y=holes[4].y-U*.5}ptr.over=null;score=hits=miss=esc=combo=bestCombo=0;speedMsg1=speedMsg2=0;parts.length=pops.length=mallets.length=0;
  holes.forEach(function(h){h.st='idle';h.hit=false;h.hide=0});
  $('sc').textContent=0;$('hc').textContent='0/'+LV().target;$('tm').textContent=GAME_T;$('tbar').firstElementChild.style.width='100%';$('tbox').classList.remove('low');$('combo').classList.remove('on')}
 function begin(){
