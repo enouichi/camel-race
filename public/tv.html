@@ -2361,14 +2361,14 @@ var qrcode = function() {
 <script>(function(){
 var GAMES=[
  {k:'camel',f:'camel-race.html',n:'سباق الجِمال',t:'سباق',c:'camel',h:'اضغط ✕ بسرعة لتركض · ▲ للدفعة السريعة'},
- {k:'runner',f:'city-runner.html',n:'عدّاء المدينة',t:'تزلّج',c:'runner',h:'◀ ▶ المسار · ▲ أو ✕ قفز · ▼ انحناء · △ تسارع · □ تباطؤ'},
- {k:'hope',f:'hope-probe.html',n:'مسبار الأمل',t:'فضاء',c:'hope',h:'حرّك الأسهم لتفادي الكويكبات · اجمع الطاقة'},
- {k:'diver',f:'pearl-diver.html',n:'غوّاص اللؤلؤ',t:'بحر',c:'diver',h:'حرّك الأسهم للسباحة · ✕ للاندفاع'},
+ {k:'runner',f:'city-runner.html',n:'عدّاء المدينة',t:'تزلّج',c:'runner',h:'العصا ◀ ▶ للمسار · ▲ أو ✕ قفز · ▼ انحناء · △ تسارع · □ تباطؤ'},
+ {k:'hope',f:'hope-probe.html',n:'مسبار الأمل',t:'فضاء',c:'hope',h:'حرّك العصا بحرية لتفادي الكويكبات · اجمع الطاقة'},
+ {k:'diver',f:'pearl-diver.html',n:'غوّاص اللؤلؤ',t:'بحر',c:'diver',h:'حرّك العصا بحرية للسباحة · ✕ للاندفاع'},
  {k:'golden',f:'golden-hole.html',n:'الحفرة الذهبية',t:'تركيز',c:'golden',h:'اضغط ✕ لتصويب الكرة في اللحظة المناسبة'},
- {k:'fareej',f:'fareej-maze.html',n:'متاهة الفريج',t:'متاهة',c:'fareej',h:'حرّك الأسهم في المتاهة واجمع اللؤلؤ'},
- {k:'cups',f:'cups-game.html',n:'لعبة الكؤوس',t:'تركيز',c:'cups',h:'اختر الكأس: يسار ◀ · وسط ▼ · يمين ▶'},
- {k:'memory',f:'memory-match.html',n:'لعبة الذاكرة',t:'ذاكرة',c:'memory',h:'حرّك الأسهم بين البطاقات · ✕ لقلب البطاقة'},
- {k:'gazelle',f:'gazelle-strike.html',n:'اضرب الغزال',t:'سرعة',c:'gazelle',h:'◀ ▶ اختيار المستوى · حرّك الأسهم بين الثقوب · ✕ لضرب الغزال'}];
+ {k:'fareej',f:'fareej-maze.html',n:'متاهة الفريج',t:'متاهة',c:'fareej',h:'حرّك العصا في المتاهة واجمع اللؤلؤ'},
+ {k:'cups',f:'cups-game.html',n:'لعبة الكؤوس',t:'تركيز',c:'cups',h:'اختر الكأس بالعصا: يسار ◀ · وسط ▼ · يمين ▶'},
+ {k:'memory',f:'memory-match.html',n:'لعبة الذاكرة',t:'ذاكرة',c:'memory',h:'حرّك العصا بين البطاقات · ✕ لقلب البطاقة'},
+ {k:'gazelle',f:'gazelle-strike.html',n:'اضرب الغزال',t:'سرعة',c:'gazelle',h:'حرّك العصا لتوجيه المؤشر على الغزال · ✕ للضرب'}];
 var $=function(i){return document.getElementById(i)};
 function code(){var q=new URLSearchParams(location.search).get('room');if(q)return q.toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,12);var c=null;try{c=localStorage.getItem('tvRoom')}catch(e){}
  if(!c){var al='abcdefghjkmnpqrstuvwxyz23456789';c='';for(var i=0;i<5;i++)c+=al[Math.floor(Math.random()*al.length)];try{localStorage.setItem('tvRoom',c)}catch(e){}}return c}
@@ -2422,7 +2422,7 @@ function loadGame(i){var g=GAMES[i];if(!g)return;game=g;overAt=0;fr.hidden=false
 function unload(){game=null;overAt=0;fr.hidden=true;fr.src='about:blank';$('menu').hidden=false;releaseAll();broadcast()}
 function rotate(){if(!order.length)return;order.shift();unload();lastIn=Date.now();if(order.length)toast('الدور الآن: لاعب '+nums[order[0]],4000);broadcast()}
 function key(type,k){var w=fwin();if(!w)return;var code={' ':'Space','Shift':'ShiftLeft','Control':'ControlLeft'}[k]||k;try{w.document.body.dispatchEvent(new w.KeyboardEvent(type,{key:k,code:code,bubbles:true,cancelable:true}))}catch(e){}}
-function releaseAll(){Object.keys(held).forEach(function(k){key('keyup',k)});held={};if(sentSpace){key('keyup',' ');sentSpace=false}}
+function releaseAll(){try{var rw=fwin();if(rw&&typeof rw.__analog==='function')rw.__analog(0,0)}catch(e){}Object.keys(held).forEach(function(k){key('keyup',k)});held={};if(sentSpace){key('keyup',' ');sentSpace=false}}
 function vis(d,id){var e=d&&d.getElementById(id);if(!e)return false;try{var w=d.defaultView,c=w.getComputedStyle(e);return !e.hidden&&!e.classList.contains('hidden')&&c.display!=='none'&&c.visibility!=='hidden'}catch(x){return !e.hidden}}
 function pressA(down){
  var d=fdoc();if(!d)return;
@@ -2453,6 +2453,7 @@ function onMsg(topic,d){
  if(d.id!==order[0])return;
  lastIn=Date.now();
  if(topic==='r.k')onKey(String(d.k||'').slice(0,12),!!d.d);
+ else if(topic==='r.a'&&game){var aw=fwin();if(aw&&typeof aw.__analog==='function'){try{aw.__analog(+d.x||0,+d.y||0)}catch(e){}}}
 }
 setInterval(function(){
  var now=Date.now();
