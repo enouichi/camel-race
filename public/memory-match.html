@@ -80,6 +80,8 @@ html,body{height:100%;margin:0;color:#fff;font-family:Cairo,Tahoma,sans-serif;ov
 .card:not(.up):not(.done):hover .inner{transform:rotateY(-12deg) translateY(-3px)}
 .card.done .face{border-color:#ffd27a;box-shadow:0 0 0 3px rgba(255,210,122,.8),0 0 26px 4px rgba(255,200,90,.65)}
 .card.done{animation:pop .5s}
+.card.sel::after{content:'';position:absolute;inset:-5px;border-radius:14px;border:4px solid #7fe8ff;box-shadow:0 0 22px 4px rgba(127,232,255,.85),inset 0 0 14px rgba(127,232,255,.5);pointer-events:none;animation:selp .8s infinite alternate}
+@keyframes selp{to{box-shadow:0 0 34px 8px rgba(127,232,255,1),inset 0 0 20px rgba(127,232,255,.7)}}
 @keyframes pop{40%{transform:scale(1.12)}}
 .card.bad .inner{animation:shk .4s}
 @keyframes shk{20%{transform:rotateY(180deg) translateX(-7px)}50%{transform:rotateY(180deg) translateX(7px)}80%{transform:rotateY(180deg) translateX(-4px)}}
@@ -195,7 +197,7 @@ function layout(){
   var n=cards.length;if(!n)return;
   var wrap=$('boardWrap').getBoundingClientRect(),AW=wrap.width-16,AH=wrap.height-8,g=Math.max(6,Math.min(AW,AH)*.018),best=null;
   for(var c=3;c<=8;c++){var rows=Math.ceil(n/c),w=(AW-(c-1)*g)/c,h=(AH-(rows-1)*g)/rows,sz=Math.min(w,h*.78);if(!best||sz>best.sz)best={c:c,rows:rows,sz:sz}}
-  var b=$('board');b.style.gap=g+'px';b.style.gridTemplateColumns='repeat('+best.c+','+Math.floor(best.sz)+'px)';
+  cols=best.c;var b=$('board');b.style.gap=g+'px';b.style.gridTemplateColumns='repeat('+best.c+','+Math.floor(best.sz)+'px)';
   cards.forEach(function(k){k.el.style.width=Math.floor(best.sz)+'px';k.el.style.height=Math.floor(best.sz/.78)+'px'});
 }
 function buildBoard(){
@@ -209,7 +211,7 @@ function buildBoard(){
     el.addEventListener('pointerdown',function(e){e.preventDefault();ensureAudio();tap(k)});
     cards.push(k);b.appendChild(el);
   });
-  layout();
+  layout();selI=Math.min(selI,cards.length-1);selShow();
   state='preview';previewT=1.3+np*.14;boardT=0;
   banner(boardNo===0?'احفظ أماكن الصور!':'لوحة جديدة '+(boardNo+1),'',Math.min(1.6,previewT));
 }
@@ -284,7 +286,16 @@ size();requestAnimationFrame(frame);
 addEventListener('resize',function(){size();layout()});
 $('go').addEventListener('click',startGame);$('again').addEventListener('click',startGame);
 $('mt').addEventListener('click',function(e){e.stopPropagation();muted=!muted;$('mt').textContent=muted?'🔇':'🔊';if(master)master.gain.value=muted?0:.9;ensureAudio()});
-addEventListener('keydown',function(e){if(e.key==='Enter'&&(state==='menu'||state==='over'))startGame()});
+var selI=0,kbd=false,cols=4;
+function selShow(){cards.forEach(function(k,i){k.el.classList.toggle('sel',kbd&&i===selI)})}
+addEventListener('keydown',function(e){
+  if(e.key==='Enter'&&(state==='menu'||state==='over')){startGame();return}
+  if(!cards.length||(state!=='play'&&state!=='preview'))return;
+  var n=cards.length,c=0,k=e.key;
+  if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].indexOf(k)>=0){e.preventDefault();if(!kbd){kbd=true;if(selI>=n)selI=0;selShow();return}
+    var step=k==='ArrowRight'?-1:k==='ArrowLeft'?1:k==='ArrowUp'?-cols:cols;var t=selI+step;if(t>=0&&t<n)selI=t;selShow()}
+  else if((k==='Enter'||k===' ')&&kbd){e.preventDefault();ensureAudio();tap(cards[Math.min(selI,n-1)])}
+});
 window.__dbg={get:function(){return{state:state,timeLeft:timeLeft,score:score,pairs:pairs,streak:streak,boardNo:boardNo,n:cards.length,locked:lock}},
  ids:function(){return cards.map(function(k){return k.id})},
  tap:function(i){tap(cards[i])},start:startGame,setTime:function(v){timeLeft=v}};
