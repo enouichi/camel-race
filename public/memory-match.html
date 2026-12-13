@@ -134,7 +134,7 @@ button.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #a8690f}
  <ul>
   <li>اقلب <b>بطاقتين</b> في كل محاولة وابحث عن صورتين متطابقتين.</li>
   <li>المتطابقتان تبقيان مكشوفتين، وغير المتطابقتين تعودان مقلوبتين.</li>
-  <li>لديك <b>60 ثانية</b> لاكتشاف أكبر عدد من الأزواج.</li>
+  <li>لديك <b>60 ثانية</b> لكل لوحة، ويبدأ الوقت من جديد عند كل مستوى.</li>
   <li>كلما كنت أسرع وأكثر تتابعاً ارتفعت نقاطك، وإتمام اللوحة يمنحك <b>نقاط سرعة</b> ولوحة أكبر.</li>
  </ul>
  <button class="btn" id="go">ابدأ اللعب</button>
@@ -200,7 +200,7 @@ function layout(){
   cols=best.c;var b=$('board');b.style.gap=g+'px';b.style.gridTemplateColumns='repeat('+best.c+','+Math.floor(best.sz)+'px)';
   cards.forEach(function(k){k.el.style.width=Math.floor(best.sz)+'px';k.el.style.height=Math.floor(best.sz/.78)+'px'});
 }
-function buildBoard(){
+function buildBoard(){timeLeft=60;lowSec=-1;
   var np=SIZES[Math.min(boardNo,SIZES.length-1)],ids=shuffle(ICONS.map(function(_,i){return i})).slice(0,np),list=[];
   ids.forEach(function(id){list.push(id,id)});shuffle(list);
   var b=$('board');b.innerHTML='';cards=[];first=second=null;lock=true;boardLeft=np;
