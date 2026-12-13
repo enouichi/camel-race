@@ -212,7 +212,7 @@ function simStep(dt){const s=sim;if(s.ph==='cd'){s.cdT-=dt;const c=Math.max(0,Ma
  else{s.clock+=dt;const hum=s.pl.filter(p=>!p.bot),avg=hum.length?hum.reduce((a,p)=>a+p.x,0)/hum.length:0;
   s.pl.forEach((p,i)=>{let tg;if(p.fin)tg=p.x>TR+70?0:16;else if(p.bot){tg=p.skill+Math.sin(s.clock*.8+i*2)*4+(avg-p.x)*.012;if(s.clock>p.bb){p.bo=s.clock+1.3;p.bb=s.clock+7+Math.random()*5}}else{p.rate*=Math.pow(.35,dt);tg=6+Math.min(p.rate,8.5)*6.6}
    if(p.bo>s.clock)tg*=1.45;tg*=1.25;p.v+=(tg-p.v)*Math.min(1,dt*2.5);p.x+=p.v*dt;if(!p.fin&&p.x>=TR){p.fin=++s.ord;p.ft=s.clock}});
-  if(!s.endT&&s.pl.filter(p=>!p.bot).every(p=>p.fin))s.endT=s.clock+2.2;
+  if(!s.endT&&s.pl.filter(p=>!p.bot).every(p=>p.fin))s.endT=s.clock+2.2;if(!s.endT&&s.clock>=60)s.endT=s.clock+1;
   if(s.endT&&s.clock>s.endT&&s.ph!=='end'){s.ph='end';bc(0);return}
   lastBc+=dt;if(lastBc>.1){lastBc=0;bc(0)}}}
 function bc(c){const s=sim,st={ph:s.ph,c,p:s.pl.map(p=>[+p.x.toFixed(1),+p.v.toFixed(1),p.fin,p.bo>s.clock?1:0,+p.ft.toFixed(2)])};applySt(st);tx('st',st)}

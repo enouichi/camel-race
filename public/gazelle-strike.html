@@ -106,7 +106,7 @@ button.btn2{font:inherit;display:block;width:100%;margin:6px 0 0;padding:9px;bor
 <canvas id="c"></canvas>
 <div id="hud" hidden>
  <div class="box"><small>النقاط</small><b id="sc">0</b></div>
- <div class="box" id="tbox"><small id="lvn">المستوى 1</small><b id="tm">30</b><div id="tbar"><i></i></div></div>
+ <div class="box" id="tbox"><small id="lvn">المستوى 1</small><b id="tm">60</b><div id="tbar"><i></i></div></div>
  <div class="box"><small>الهدف</small><b id="hc">0/8</b></div>
 </div>
 <div id="combo"><span id="cb"></span></div>
@@ -117,7 +117,7 @@ button.btn2{font:inherit;display:block;width:100%;margin:6px 0 0;padding:9px;bor
  <div class="badge">اضرب الغزال قبل أن يختفي! 🦌</div>
  <ul>
   <li>يخرج <b>الغزال العربي (المها)</b> فجأة من الثقوب — اضغط عليه فور ظهوره.</li>
-  <li>لديك <b>30 ثانية</b> فقط لتجمع أكبر عدد من النقاط.</li>
+  <li>لديك <b>60 ثانية</b> فقط لتجمع أكبر عدد من النقاط.</li>
   <li>كلما مرّ الوقت ازدادت <b>سرعة</b> الظهور وازداد التحدّي.</li>
   <li>الغزال <b>الذهبي ✨</b> نادر ويمنحك نقاطاً مضاعفة، والضربات المتتالية ترفع المضاعف.</li>
   <li><b>5 مستويات:</b> حقّق الهدف لتنجح وتحصل على نجوم ⭐ وتفتح المستوى التالي.</li>
@@ -146,7 +146,7 @@ var lerp=function(a,b,t){return a+(b-a)*t};
 var rnd=function(a,b){return a+Math.random()*(b-a)};
 var cv=$('c'),cx=cv.getContext('2d');
 var W=0,H=0,dpr=1,bgc=document.createElement('canvas'),bgx=bgc.getContext('2d'),skc=document.createElement('canvas'),skx=skc.getContext('2d');
-var GAME_T=30;
+var GAME_T=60;
 var FONT='Cairo,Tahoma,sans-serif';
 var state='menu';       // menu | count | play | over
 var holes=[],U=100,tNow=0;
@@ -214,11 +214,11 @@ var THEMES=[
 ];
 var TH=THEMES[0];
 var LEVELS=[
- {t:30,target:8, gap:[1300,850],dur:[2300,1500],c2:2,c3:2,gold:.1},
- {t:30,target:10,gap:[1200,760],dur:[2150,1300],c2:.7,c3:2,gold:.12},
- {t:30,target:12,gap:[1120,680],dur:[2000,1150],c2:.45,c3:2,gold:.12},
- {t:30,target:14,gap:[1050,600],dur:[1850,1050],c2:.35,c3:2,gold:.13},
- {t:30,target:16,gap:[980,540],dur:[1750,950],c2:.3,c3:.8,gold:.14}
+ {t:60,target:16, gap:[1300,850],dur:[2300,1500],c2:2,c3:2,gold:.1},
+ {t:60,target:20,gap:[1200,760],dur:[2150,1300],c2:.7,c3:2,gold:.12},
+ {t:60,target:24,gap:[1120,680],dur:[2000,1150],c2:.45,c3:2,gold:.12},
+ {t:60,target:28,gap:[1050,600],dur:[1850,1050],c2:.35,c3:2,gold:.13},
+ {t:60,target:32,gap:[980,540],dur:[1750,950],c2:.3,c3:.8,gold:.14}
 ];
 var lvIdx=0,lvStars=[0,0,0,0,0],lvOpen=1,lastPassed=false;
 try{if(/[?&]lv=all/.test(location.search))lvOpen=5}catch(e){}

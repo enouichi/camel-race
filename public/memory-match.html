@@ -135,7 +135,7 @@ button.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #a8690f}
   <li>اقلب <b>بطاقتين</b> في كل محاولة وابحث عن صورتين متطابقتين.</li>
   <li>المتطابقتان تبقيان مكشوفتين، وغير المتطابقتين تعودان مقلوبتين.</li>
   <li>لديك <b>60 ثانية</b> لاكتشاف أكبر عدد من الأزواج.</li>
-  <li>كلما كنت أسرع وأكثر تتابعاً ارتفعت نقاطك، وإتمام اللوحة يمنحك <b>+5 ثوانٍ</b> ولوحة أكبر.</li>
+  <li>كلما كنت أسرع وأكثر تتابعاً ارتفعت نقاطك، وإتمام اللوحة يمنحك <b>نقاط سرعة</b> ولوحة أكبر.</li>
  </ul>
  <button class="btn" id="go">ابدأ اللعب</button>
  <div class="orgp"><span>بتنظيم<br>جمعية النهضة النسائية – دبي</span><img class="orgimg" alt=""></div>
@@ -244,8 +244,8 @@ function resolve(){
     [a,b].forEach(function(k){var r=k.el.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,16,false)});
     updHud();
     if(boardLeft<=0){
-      var bonus=Math.ceil(timeLeft)*10;score+=bonus;timeLeft=Math.min(99,timeLeft+5);SFX.clear();
-      banner('أكملت اللوحة! 🎉','+'+bonus+' نقطة سرعة · +5 ثوانٍ',2);burst(innerWidth/2,innerHeight/2,70,true);burst(innerWidth/2,innerHeight*.4,50,true);
+      var bonus=Math.ceil(timeLeft)*10;score+=bonus;SFX.clear();
+      banner('أكملت اللوحة! 🎉','+'+bonus+' نقطة سرعة',2);burst(innerWidth/2,innerHeight/2,70,true);burst(innerWidth/2,innerHeight*.4,50,true);
       state='clear';pendT=2;boardNo++;updHud();lock=true;return;
     }
     lock=false;

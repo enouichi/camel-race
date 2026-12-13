@@ -2368,7 +2368,8 @@ var GAMES=[
  {k:'fareej',f:'fareej-maze.html',n:'متاهة الفريج',t:'متاهة',c:'fareej',h:'حرّك العصا في المتاهة واجمع اللؤلؤ'},
  {k:'cups',f:'cups-game.html',n:'لعبة الكؤوس',t:'تركيز',c:'cups',h:'اختر الكأس بالعصا: يسار ◀ · وسط ▼ · يمين ▶'},
  {k:'memory',f:'memory-match.html',n:'لعبة الذاكرة',t:'ذاكرة',c:'memory',h:'حرّك العصا بين البطاقات · ✕ لقلب البطاقة'},
- {k:'gazelle',f:'gazelle-strike.html',n:'اضرب الغزال',t:'سرعة',c:'gazelle',h:'حرّك العصا لتوجيه المؤشر على الغزال · ✕ للضرب'}];
+ {k:'gazelle',f:'gazelle-strike.html',n:'اضرب الغزال',t:'سرعة',c:'gazelle',h:'حرّك العصا لتوجيه المؤشر على الغزال · ✕ للضرب'},
+ {k:'robot',f:'robot-challenge.html',n:'تحدّي الروبوت',t:'ذكاء',c:'robot',h:'العصا للتنقل وتحريك العدسة · ✕ للتأكيد · △ تلميح · □ مساعدة'}];
 var $=function(i){return document.getElementById(i)};
 function code(){var q=new URLSearchParams(location.search).get('room');if(q)return q.toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,12);var c=null;try{c=localStorage.getItem('tvRoom')}catch(e){}
  if(!c){var al='abcdefghjkmnpqrstuvwxyz23456789';c='';for(var i=0;i<5;i++)c+=al[Math.floor(Math.random()*al.length)];try{localStorage.setItem('tvRoom',c)}catch(e){}}return c}
@@ -2376,7 +2377,7 @@ var CODE=code(),ROOM='tv'+CODE,QS=new URLSearchParams(location.search),BC=QS.get
 var URL_R=location.origin+location.pathname.replace(/[^\/]*$/,'')+'remote.html?r='+CODE+(BC?'&bc=1':'');
 function mkqr(el){var q=qrcode(0,'M');q.addData(URL_R);q.make();el.innerHTML=q.createSvgTag({cellSize:8,margin:0,scalable:true})}
 mkqr($('qr'));mkqr($('qr2'));$('code').textContent='الرمز: '+CODE.toUpperCase();
-var grid=$('grid');GAMES.forEach(function(g,i){var d=document.createElement('div');d.className='card';d.innerHTML='<img src="covers/'+g.c+'.jpg" alt=""><span class="n">0'+(i+1)+'</span><div class="t"><span>'+g.n+'</span><small>'+g.t+'</small></div>';grid.appendChild(d)});
+var grid=$('grid');GAMES.forEach(function(g,i){var d=document.createElement('div');d.className='card';d.innerHTML='<img src="covers/'+g.c+'.jpg" alt=""><span class="n">'+(i<9?'0':'')+(i+1)+'</span><div class="t"><span>'+g.n+'</span><small>'+g.t+'</small></div>';grid.appendChild(d)});
 /* starfield */
 (function(){var c=$('stars'),x=c.getContext('2d'),S=[];function rs(){c.width=innerWidth;c.height=innerHeight;S=[];for(var i=0;i<110;i++)S.push({x:Math.random()*c.width,y:Math.random()*c.height,r:Math.random()*1.8+.3,p:Math.random()*6,s:.4+Math.random()*1.2})}rs();addEventListener('resize',rs);
  function f(t){x.clearRect(0,0,c.width,c.height);S.forEach(function(s){x.globalAlpha=.25+.45*Math.abs(Math.sin(t/1000*s.s+s.p));x.fillStyle='#ffe9b8';x.beginPath();x.arc(s.x,s.y,s.r,0,7);x.fill()});requestAnimationFrame(f)}requestAnimationFrame(f)})();
