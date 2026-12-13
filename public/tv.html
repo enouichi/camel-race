@@ -2370,7 +2370,8 @@ var GAMES=[
  {k:'memory',f:'memory-match.html',n:'لعبة الذاكرة',t:'ذاكرة',c:'memory',h:'حرّك العصا بين البطاقات · ✕ لقلب البطاقة'},
  {k:'gazelle',f:'gazelle-strike.html',n:'اضرب الغزال',t:'سرعة',c:'gazelle',h:'حرّك العصا لتوجيه المؤشر على الغزال · ✕ للضرب'},
  {k:'robot',f:'robot-challenge.html',n:'تحدّي الروبوت',t:'ذكاء',c:'robot',h:'العصا للتنقل وتحريك العدسة · ✕ للتأكيد · △ تلميح · □ مساعدة'},
- {k:'chess',f:'chess-game.html',n:'شطرنج الملوك',t:'تدريب',c:'chess',h:'تدريب ضد الكمبيوتر · العصا لتحريك المؤشر · ✕ لاختيار القطعة وتحريكها · △ تلميح · □ الزاوية'}];
+ {k:'chess',f:'chess-game.html',n:'شطرنج الملوك',t:'تدريب',c:'chess',h:'تدريب ضد الكمبيوتر · العصا لتحريك المؤشر · ✕ لاختيار القطعة وتحريكها · △ تلميح · □ الزاوية'},
+ {k:'salem',f:'salem-oasis.html',n:'سالم والواحة',t:'قفز',c:'salem',h:'العصا ◀ ▶ للحركة · ✕ قفز (اضغط أطول لقفزة أعلى) · △ ركض'}];
 var $=function(i){return document.getElementById(i)};
 function code(){var q=new URLSearchParams(location.search).get('room');if(q)return q.toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,12);var c=null;try{c=localStorage.getItem('tvRoom')}catch(e){}
  if(!c){var al='abcdefghjkmnpqrstuvwxyz23456789';c='';for(var i=0;i<5;i++)c+=al[Math.floor(Math.random()*al.length)];try{localStorage.setItem('tvRoom',c)}catch(e){}}return c}
