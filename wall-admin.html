@@ -1,0 +1,12 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>إدارة الرسائل</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>body{font-family:Tahoma,sans-serif;background:#0b1530;color:#fff;margin:0;padding:16px}h1{font-size:22px}input,button{font:inherit;padding:8px 12px;border-radius:8px;border:1px solid #456;background:#16264d;color:#fff}
+.r{background:#14224a;border:1px solid #2c4278;border-radius:12px;padding:10px 12px;margin:8px 0}.r.h{opacity:.55}.m{font-size:17px;margin:6px 0}.s{font-size:13px;color:#9fb6dd}.b button{margin-left:6px;margin-top:6px}.p{border-color:#f2c14e}</style></head><body>
+<h1>إدارة رسائل الشاشة</h1><div><input id="k" type="password" placeholder="مفتاح الإدارة"> <button id="go">دخول</button> <span id="st" class="s"></span></div><div id="l"></div>
+<script>
+var $=function(i){return document.getElementById(i)},K=sessionStorage.getItem('wk')||'';$('k').value=K;
+function load(){K=$('k').value;fetch('/api/wall/admin?key='+encodeURIComponent(K)).then(function(r){return r.json()}).then(function(j){if(!j.items){$('st').textContent='المفتاح غير صحيح';return}sessionStorage.setItem('wk',K);$('st').textContent='العدد: '+j.items.length;var l=$('l');l.innerHTML='';j.items.slice().reverse().forEach(function(m){var d=document.createElement('div');d.className='r'+(m.show?'':' h')+(m.ok?'':' p');
+ var a=document.createElement('div');a.className='s';a.textContent='#'+m.id+' · '+m.name+' · '+m.em+' · '+(m.area||'')+(m.ok?'':' · بانتظار الموافقة')+(m.show?'':' · مخفية');var t=document.createElement('div');t.className='m';t.textContent=m.msg;var b=document.createElement('div');b.className='b';
+ function btn(x,act){var e=document.createElement('button');e.textContent=x;e.onclick=function(){if(act==='del'&&!confirm('حذف نهائي؟'))return;fetch('/api/wall/admin',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({key:K,id:m.id,action:act})}).then(load)};b.appendChild(e)}
+ if(!m.ok)btn('موافقة','approve');m.show?btn('إخفاء','hide'):btn('إظهار','show');btn('حذف','del');d.appendChild(a);d.appendChild(t);d.appendChild(b);l.appendChild(d)})})}
+$('go').onclick=load;if(K)load();
+</script></body></html>
