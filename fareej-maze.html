@@ -133,7 +133,7 @@ const $=id=>document.getElementById(id);
 const cv=$('c'),ctx=cv.getContext('2d');
 const lightC=document.createElement('canvas'),lctx=lightC.getContext('2d');
 let DPR=Math.min(window.devicePixelRatio||1,2),VW=0,VH=0;
-const HUDH=84,FOOT=40,LIFT=.34,PAD=1.3;
+const HUDH=70,FOOT=24,LIFT=.34,PAD=1.3;
 const LEVELS=['غابة الصنوبر','الوادي الأخضر','نبع الغزلان','الغابة الكثيفة','سفح الجبل','أرض الضباب','الوادي العميق','ممرّ الصيّادين','غابة الغروب','قمة الغابة'];
 const DIRS=[[1,0],[-1,0],[0,1],[0,-1]];
 let W=19,H=21,CX=9,CY=10,T=24,OX=0,OY=0,seed=1;
@@ -191,7 +191,7 @@ function bfs(sx,sy,room){
 }
 function pickDims(){
   const aw=innerWidth,ah=innerHeight-HUDH-FOOT,r=aw/Math.max(ah,100);
-  if(r<.78)return[15,25];if(r>1.55)return[27,21];return[19,21];
+  if(r<.78)return[11,21];if(r>1.55)return[23,13];return[15,17];
 }
 
 /* ---------- static art ---------- */
@@ -350,7 +350,7 @@ const CATC=[{b:'#f08a24',l:'#ffd9a0',d:'#c4600f',e:'#fff'},{b:'#8b97a6',l:'#dfe6
 const mk=(cx,cy)=>({cx,cy,dx:0,dy:0,t:0,fx:0,fy:-1});
 const pos=e=>({x:e.cx+e.dx*e.t,y:e.cy+e.dy*e.t});
 function cfg(n){return{
-  ps:Math.min(6.3,5.4+.06*n),cs:Math.min(5.8,4.4+.2*(n-1)),nc:n===1?2:n===2?3:4,fr:Math.max(3.5,7.5-.45*n),rand:Math.max(.1,.32-.03*n),aggr:Math.min(1,.6+.05*n)}}
+  ps:Math.min(6.3,5.4+.06*n),cs:4.4+.5*(n-1),nc:n===1?2:n===2?3:4,fr:[7,5.5,4][n-1]||4,rand:Math.max(.1,.32-.03*n),aggr:[.6,.8,1][n-1]||1}}
 let C=cfg(1);
 
 function genLevel(n){
@@ -361,7 +361,7 @@ function genLevel(n){
   for(const [x,y] of[[1,1],[W-2,1],[1,H-2],[W-2,H-2]])if(pearl[y][x]===1){pearl[y][x]=2;pearlsLeft--}
   pearlsTotal=pearlsLeft;
   distHome=bfs(CX,CY,true);distExit=bfs(CX,CY-3,true);
-  timeTotal=120;timeLeft=timeTotal;
+  timeTotal=120-(n-1)*15;timeLeft=timeTotal;
   frightT=0;combo=0;parts=[];pops=[];
   resetActors(true);
   layout();
@@ -478,7 +478,7 @@ function update(dt){
   if(hitStop>0){hitStop-=dt;return}
   if(state==='intro'){stateT+=dt;if(stateT>1.9){state='play';hideBanner()}return}
   if(state==='dying'){stateT+=dt;if(stateT>1.5){if(lives<=0)gameOver();else{resetActors();invul=2.4;beginIntro('حاول مرة أخرى')}}return}
-  if(state==='clear'){stateT+=dt;if(stateT>2.6){level++;genLevel(level);beginIntro();}return}
+  if(state==='clear'){stateT+=dt;if(stateT>2.6){if(level>=3){gameOver('🏆 أكملت المراحل الثلاث!');$('osub').textContent='نجت الغزالة من كل الصيّادين!';return}level++;genLevel(level);beginIntro();}return}
   if(state!=='play')return;
   timeLeft-=dt;
   if(timeLeft<=0){timeLeft=0;state='dying';stateT=0;lives=0;S.die();gameOver('انتهى الوقت');return}
@@ -534,7 +534,7 @@ function drawPlayer(){
   let sc=1,rot=0;if(state==='dying'){const k=Math.min(1,stateT/1.2);sc=1-k;rot=k*9}
   if(invul>0&&state==='play'&&Math.floor(clock*14)%2)ctx.globalAlpha=.45;
   const y=OY+(p.y+.5)*s;
-  ctx.save();ctx.translate(x,y);ctx.rotate(rot);ctx.scale(sc*1.35*gFace,sc*1.35);
+  ctx.save();ctx.translate(x,y);ctx.rotate(rot);ctx.scale(sc*1.7*gFace,sc*1.7);
   ctx.fillStyle='rgba(0,0,0,.35)';ctx.beginPath();ctx.ellipse(0,.2*s,.3*s,.07*s,0,0,7);ctx.fill();
   const sw=moving?Math.sin(clock*14):0;
   ctx.lineCap='round';
@@ -567,7 +567,7 @@ function drawCat(e){
   const p=pos(e),s=T,x=OX+(p.x+.5)*s;let y=OY+(p.y+.5)*s;
   const col=HC[e.id%4],moving=e.dx||e.dy;
   if(e.state==='house')y+=Math.sin(clock*3+e.id)*.02*s;
-  ctx.save();ctx.translate(x,y);ctx.scale(1.3,1.3);
+  ctx.save();ctx.translate(x,y);ctx.scale(1.65,1.65);
   const hat=(c1,c2)=>{ctx.fillStyle=c2;ctx.beginPath();ctx.ellipse(0,-.27*s,.2*s,.05*s,0,0,7);ctx.fill();ctx.fillStyle=c1;ctx.beginPath();ctx.moveTo(-.12*s,-.27*s);ctx.quadraticCurveTo(-.1*s,-.42*s,0,-.42*s);ctx.quadraticCurveTo(.1*s,-.42*s,.12*s,-.27*s);ctx.fill()};
   if(e.state==='eyes'){hat(col.v,col.h);ctx.restore();return}
   const sc=e.scared;let vc=col.v,flick=sc&&frightT<2&&Math.floor(clock*8)%2;if(sc)vc=flick?'#fff':'#4aa9ff';
@@ -686,7 +686,7 @@ window.__end60=function(){if(state==='over'||state==='menu')return;gameOver('ا�
 })();
 </script>
 <script id="__hl">(function(){var ids=["menu","end","start","over"];var css="display:block;margin:10px auto 0;text-align:center;font:700 13px Cairo,Tahoma,sans-serif;color:#ffe2a0;text-decoration:none;opacity:.9";ids.forEach(function(i){var e=document.getElementById(i);if(!e||e.querySelector(".__hl"))return;var a=document.createElement("a");a.className="__hl";a.href="index.html";a.textContent="\u2302  \u0627\u0644\u0642\u0627\u0626\u0645\u0629 \u0627\u0644\u0631\u0626\u064a\u0633\u064a\u0629 \u0644\u0644\u0623\u0644\u0639\u0627\u0628";a.style.cssText=css;e.appendChild(a)})})();</script><script id="__t60">(function(){
-var T=120,left=T,was=false,pill=null,fired=false,last=0;
+var T=1e9,left=T,was=false,pill=null,fired=false,last=0;
 function vis(id){var e=document.getElementById(id);if(!e)return false;if(e.hidden||e.classList.contains('hidden'))return false;var c=getComputedStyle(e);return c.display!=='none'&&c.visibility!=='hidden'&&parseFloat(c.opacity)>.05}
 function mk(){pill=document.createElement('div');pill.id='t60';pill.style.cssText='position:fixed;top:40%;left:calc(env(safe-area-inset-left,0px) + 8px);z-index:9980;padding:4px 12px;border-radius:14px;text-align:center;background:rgba(8,12,30,.74);border:1px solid rgba(255,255,255,.35);color:#fff;font:800 15px/1.3 Cairo,system-ui,sans-serif;pointer-events:none;display:none;font-variant-numeric:tabular-nums;direction:rtl;white-space:nowrap';document.body.appendChild(pill)}
 function loop(){requestAnimationFrame(loop);var now=performance.now(),dt=Math.min(.25,Math.max(0,(now-last)/1000||0));last=now;
@@ -696,7 +696,7 @@ function loop(){requestAnimationFrame(loop);var now=performance.now(),dt=Math.mi
  was=play;
  if(!play){pill.style.display='none';return}
  if(!fired){left-=dt;if(left<=0){left=0;fired=true;try{window.__end60&&window.__end60()}catch(e){}}}
- pill.style.display=fired?'none':'block';var s=Math.max(0,Math.ceil(left));pill.innerHTML='⏱ '+Math.floor(s/60)+':'+(s%60<10?'0':'')+(s%60)+'<div style="font-size:10px;font-weight:700;opacity:.8">وقت اللعبة</div>';pill.style.color=left<=10?'#ff8095':'#fff'}
+ pill.style.display='none';var s=Math.max(0,Math.ceil(left));pill.innerHTML='⏱ '+Math.floor(s/60)+':'+(s%60<10?'0':'')+(s%60)+'<div style="font-size:10px;font-weight:700;opacity:.8">وقت اللعبة</div>';pill.style.color=left<=10?'#ff8095':'#fff'}
 requestAnimationFrame(loop);
 window.__t60={left:function(){return left},set:function(v){left=v}};
 })();</script></body>

@@ -2365,10 +2365,12 @@ var GAMES=[
  {k:'diver',f:'pearl-diver.html',n:'غوّاص اللؤلؤ',t:'بحر',c:'diver',h:'حرّك العصا بحرية للسباحة · ✕ للاندفاع'},
  {k:'fareej',f:'fareej-maze.html',n:'هروب الغزالة',t:'متاهة',c:'fareej',h:'حرّك العصا لتهرب الغزالة من الصيّادين'},
  {k:'memory',f:'memory-match.html',n:'لعبة الذاكرة',t:'ذاكرة',c:'memory',h:'حرّك العصا بين البطاقات · ✕ لقلب البطاقة'},
- {k:'gazelle',f:'gazelle-strike.html',n:'اضرب الغزال',t:'سرعة',c:'gazelle',h:'حرّك العصا لتوجيه المؤشر على الغزال · ✕ للضرب'},
+ {k:'gazelle',f:'gazelle-strike.html',n:'اصطد الأرنب',t:'سرعة',c:'gazelle',h:'حرّك العصا لتوجيه الشبكة على الأرنب · ✕ للصيد'},
  {k:'robot',f:'robot-challenge.html',n:'تحدّي الروبوت',t:'ذكاء',c:'robot',h:'العصا للتنقل وتحريك العدسة · ✕ للتأكيد · △ تلميح · □ مساعدة'},
  {k:'salem',f:'salem-oasis.html',n:'سالم والواحة',t:'قفز',c:'salem',h:'العصا ◀ ▶ للحركة · ✕ قفز (اضغط أطول لقفزة أعلى) · △ ركض'},
- {k:'souq',f:'souq-game.html',n:'سوق دبي القديم',t:'تأرجح',c:'souq',h:'العصا ◀ ▶ للحركة · ✕ قفز · الحبل: المس الحبل في الهواء ثم ✕ للإفلات · △ ركض'}];
+ {k:'souq',f:'souq-game.html',n:'سوق دبي القديم',t:'تأرجح',c:'souq',h:'العصا ◀ ▶ للحركة · ✕ قفز · الحبل: المس الحبل في الهواء ثم ✕ للإفلات · △ ركض'},
+ {k:'hoops',f:'hoops-king.html',n:'ملك السلّة',t:'مهارة',c:'hoops',h:'◀ ▶ للتوجيه · ✕ للقوة ثم ✕ للرمي'},
+ {k:'frog',f:'frog-feeder.html',n:'أطعم الضفدع',t:'ذكاء',c:'frog',h:'العصا للتحريك · اضغط ✕ مع التحريك لقطع الحبل'}];
 var $=function(i){return document.getElementById(i)};
 function code(){var q=new URLSearchParams(location.search).get('room');if(q)return q.toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,12);var c=null;try{c=localStorage.getItem('tvRoom')}catch(e){}
  if(!c){var al='abcdefghjkmnpqrstuvwxyz23456789';c='';for(var i=0;i<5;i++)c+=al[Math.floor(Math.random()*al.length)];try{localStorage.setItem('tvRoom',c)}catch(e){}}return c}
