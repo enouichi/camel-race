@@ -2370,7 +2370,10 @@ var GAMES=[
  {k:'salem',f:'salem-oasis.html',n:'سالم والواحة',t:'قفز',c:'salem',h:'العصا ◀ ▶ للحركة · ✕ قفز (اضغط أطول لقفزة أعلى) · △ ركض'},
  {k:'souq',f:'souq-game.html',n:'سوق دبي القديم',t:'تأرجح',c:'souq',h:'العصا ◀ ▶ للحركة · ✕ قفز · الحبل: المس الحبل في الهواء ثم ✕ للإفلات · △ ركض'},
  {k:'hoops',f:'hoops-king.html',n:'ملك السلّة',t:'مهارة',c:'hoops',h:'◀ ▶ للتوجيه · ✕ للقوة ثم ✕ للرمي'},
- {k:'frog',f:'frog-feeder.html',n:'أطعم الضفدع',t:'ذكاء',c:'frog',h:'العصا للتحريك · اضغط ✕ مع التحريك لقطع الحبل'}];
+ {k:'frog',f:'frog-feeder.html',n:'أطعم الضفدع',t:'ذكاء',c:'frog',h:'العصا للتحريك · اضغط ✕ مع التحريك لقطع الحبل'},
+ {k:'xo',f:'xo-robot.html',n:'إكس أو ضد الروبوت',t:'ذكاء',c:'xo',h:'الأسهم للتنقل · ✕ للوضع'},
+ {k:'time',f:'time-challenge.html',n:'تحدّي الوقت',t:'ذكاء',c:'time',h:'Enter للبدء والإيقاف'},
+ {k:'island',f:'island-guard.html',n:'حرّاس الجزيرة',t:'أكشن',c:'island',h:'الأسهم للحركة · Enter إطلاق · ↑ قفز'}];
 var $=function(i){return document.getElementById(i)};
 function code(){var q=new URLSearchParams(location.search).get('room');if(q)return q.toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,12);var c=null;try{c=localStorage.getItem('tvRoom')}catch(e){}
  if(!c){var al='abcdefghjkmnpqrstuvwxyz23456789';c='';for(var i=0;i<5;i++)c+=al[Math.floor(Math.random()*al.length)];try{localStorage.setItem('tvRoom',c)}catch(e){}}return c}
