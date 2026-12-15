@@ -2373,7 +2373,10 @@ var GAMES=[
  {k:'frog',f:'frog-feeder.html',n:'أطعم الضفدع',t:'ذكاء',c:'frog',h:'العصا للتحريك · اضغط ✕ مع التحريك لقطع الحبل'},
  {k:'xo',f:'xo-robot.html',n:'إكس أو ضد الروبوت',t:'ذكاء',c:'xo',h:'الأسهم للتنقل · ✕ للوضع'},
  {k:'time',f:'time-challenge.html',n:'تحدّي الوقت',t:'ذكاء',c:'time',h:'Enter للبدء والإيقاف'},
- {k:'island',f:'island-guard.html',n:'حرّاس الجزيرة',t:'أكشن',c:'island',h:'الأسهم للحركة · Enter إطلاق · ↑ قفز'}];
+ {k:'island',f:'island-guard.html',n:'حرّاس الجزيرة',t:'أكشن',c:'island',h:'الأسهم للحركة · Enter إطلاق · ↑ قفز'},
+ {k:'shark',f:'shark-deep.html',n:'قرش الأعماق',t:'أكشن',c:'shark',h:'الأسهم للسباحة · Enter اندفاع'},
+ {k:'brick',f:'brick-breaker.html',n:'كسّار الطوب',t:'أركيد',c:'brick',h:'الأسهم لتحريك المضرب · Enter إطلاق'},
+ {k:'road',f:'road-race.html',n:'سباق الطريق',t:'سباق',c:'road',h:'← → توجيه · ↓ فرامل · Enter نيترو'}];
 var $=function(i){return document.getElementById(i)};
 function code(){var q=new URLSearchParams(location.search).get('room');if(q)return q.toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,12);var c=null;try{c=localStorage.getItem('tvRoom')}catch(e){}
  if(!c){var al='abcdefghjkmnpqrstuvwxyz23456789';c='';for(var i=0;i<5;i++)c+=al[Math.floor(Math.random()*al.length)];try{localStorage.setItem('tvRoom',c)}catch(e){}}return c}
