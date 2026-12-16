@@ -535,4 +535,23 @@ function render(dt){
 let last=performance.now();
 function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;tm+=dt;if(sim&&race&&race.ph!=='end')simStep(dt);render(dt);requestAnimationFrame(frame)}
 requestAnimationFrame(frame);
-</script><script id="__hl">(function(){var ids=["menu","end","start","over"];var css="display:block;margin:10px auto 0;text-align:center;font:700 13px Cairo,Tahoma,sans-serif;color:#ffe2a0;text-decoration:none;opacity:.9";ids.forEach(function(i){var e=document.getElementById(i);if(!e||e.querySelector(".__hl"))return;var a=document.createElement("a");a.className="__hl";a.href="index.html";a.textContent="\u2302  \u0627\u0644\u0642\u0627\u0626\u0645\u0629 \u0627\u0644\u0631\u0626\u064a\u0633\u064a\u0629 \u0644\u0644\u0623\u0644\u0639\u0627\u0628";a.style.cssText=css;e.appendChild(a)})})();</script></body></html>
+</script><script id="__hl">(function(){var ids=["menu","end","start","over"];var css="display:block;margin:10px auto 0;text-align:center;font:700 13px Cairo,Tahoma,sans-serif;color:#ffe2a0;text-decoration:none;opacity:.9";ids.forEach(function(i){var e=document.getElementById(i);if(!e||e.querySelector(".__hl"))return;var a=document.createElement("a");a.className="__hl";a.href="index.html";a.textContent="\u2302  \u0627\u0644\u0642\u0627\u0626\u0645\u0629 \u0627\u0644\u0631\u0626\u064a\u0633\u064a\u0629 \u0644\u0644\u0623\u0644\u0639\u0627\u0628";a.style.cssText=css;e.appendChild(a)})})();</script><script id="__h3">
+(function(){
+ window.H3HOST={tone:(...a)=>tone(...a),nz:(...a)=>nz(...a),ac:()=>ac(),isMuted:()=>muted,toggleMute:()=>document.getElementById('mt').click(),
+  get myId(){return myId},nameOf:()=>nameOf(),diff:()=>diff,roomState:()=>roomState,
+  enter3:async c=>{try{if(!roomNs)return null;const r=await roomNs.join('camelh'+String(c).toLowerCase());return r||roomNs}catch(e){return null}},
+  toMenu:()=>{cv.style.display='';screen='menu';show('menu');document.getElementById('mt').style.zIndex=''}};
+ ['chips','cchips'].forEach(id=>{const e=document.getElementById(id);if(e){e.style.display='none';const l=e.previousElementSibling;if(l&&l.classList.contains('lbl'))l.style.display='none'}});
+ let loading=false;
+ function go(mode,code){cv.style.display='none';screen='h3';show('h3');document.getElementById('mt').style.zIndex=60;window.H3.open(mode,code)}
+ function launch(mode,code){ac();if(window.H3){go(mode,code);return}if(loading)return;loading=true;
+  const m=document.getElementById('msg');if(m)m.textContent='جارٍ تحميل السباق…';
+  const s=document.createElement('script');s.src='camel3d/h3.js';
+  s.onload=()=>{loading=false;if(m)m.textContent='';go(mode,code)};s.onerror=()=>{loading=false;if(m)m.textContent='تعذّر التحميل · حاول مجدداً'};
+  document.head.appendChild(s)}
+ const B=(id,f)=>{const e=document.getElementById(id);if(e)e.onclick=f};
+ B('solo',()=>launch('solo'));B('champ',()=>launch('champ'));B('mk',()=>launch('create'));
+ B('jn',()=>{const c=(document.getElementById('cin').value||'').trim();if(c.length<4){const m=document.getElementById('msg');if(m)m.textContent='اكتب رمز الغرفة (4 خانات)';return}launch('join',c)});
+})();
+</script>
+</body></html>
