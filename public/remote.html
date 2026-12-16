@@ -122,7 +122,7 @@ function view(id){['v_conn','v_wait','v_done'].forEach(function(x){$(x).hidden=x
 function render(){
  if(!st){view('v_conn');return}
  var qi=st.q.indexOf(ID);
- if(st.a===ID){wasIn=true;view(null);var n=st.n[ID]||1;$('who').textContent='لاعب '+n;var c=LEDS[(n-1)%LEDS.length];$('led').classList.add('on');stg.classList.add('lit');stg.classList.remove('dim');if(pi===0&&!window.__pi0){window.__pi0=1;pi=(n-1)%PAL.length;stg.style.setProperty('--lc',PAL[pi])}
+ if(st.a===ID||st.b===ID){wasIn=true;view(null);var n=st.n[ID]||1;var tmn=st.m?(st.a===ID?1:2):0;$('who').textContent=tmn?('فريق '+tmn):('لاعب '+n);if(tmn)n=tmn;var c=LEDS[(n-1)%LEDS.length];$('led').classList.add('on');stg.classList.add('lit');stg.classList.remove('dim');if(pi===0&&!window.__pi0){window.__pi0=1;pi=(n-1)%PAL.length;stg.style.setProperty('--lc',PAL[pi])}
   $('hint').textContent=st.g?st.h:'حرّك العصا للتنقّل · ✕ للاختيار';$('bS').style.visibility=st.g?'visible':'hidden';$('bB').style.opacity=st.g?1:.4}
  else if(qi>=0){wasIn=true;view('v_wait');$('led').classList.remove('on');stg.classList.remove('lit');stg.classList.add('dim');$('pos').textContent=qi+1;$('wtxt').textContent=(st.a?'يلعب الآن: لاعب '+st.n[st.a]+'. ':'')+'جهّز نفسك، دورك قريب!'}
  else if(wasIn){view('v_done');$('led').classList.remove('on');stg.classList.remove('lit');stg.classList.add('dim')}
