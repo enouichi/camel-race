@@ -40,7 +40,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <meta charset="utf-8">
 <title>سباق الجِمال</title>
 <meta name="claude:search" content="لعبة سباق جمال في الصحراء بجرافيك ثنائي الأبعاد وصوت، مع أفق دبي عند الغروب. اضغط بسرعة لتجري، واستخدم الدفعة للتفوق. العب ضد الكمبيوتر أو أنشئ غرفة بكود وشارك حتى 6 لاعبين. تشبه ألعاب السباق الجماعية في المهرجانات.">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,minimum-scale=1,user-scalable=no,viewport-fit=cover">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800&display=swap" rel="stylesheet">
 <style>
 :root{--gold:#ffc15e;--gold2:#ff9d3d;--bg:#1b1446;--tx:#fff}
@@ -120,7 +120,7 @@ input::placeholder{color:rgba(255,255,255,.4)}
 
 .panel{max-height:94vh;overflow-y:auto;scrollbar-width:none}.panel::-webkit-scrollbar{display:none}
 </style><style>#c{display:none!important}</style>
-</head><body>
+<script src="home-fix.js"></script></head><body>
 <canvas id="c"></canvas>
 <button id="mt">🔊</button>
 <div id="hud"><div id="lb"></div><div id="rk"></div><div id="sp"></div><div id="big"></div><div id="tip">اضغط بسرعة · B دفعة · ↑ قفز · اجمع ⚡</div><button id="bst">دفعة<br>⚡</button><button id="jmp">قفز<br>⤴</button><div id="tmr"></div></div>
