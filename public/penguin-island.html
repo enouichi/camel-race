@@ -5,25 +5,26 @@ html,body{margin:0;height:100%;overflow:hidden;background:#bfe0f2;font-family:Ta
 #cv{position:fixed;inset:0;width:100%;height:100%;display:block}
 .scr{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:12px 12px 36px;overflow:auto;z-index:5}
 .scr.on{display:flex}
+.scr,.scr *{touch-action:pan-y}
 .card{background:rgba(255,255,255,.88);backdrop-filter:blur(6px);border-radius:22px;padding:14px 16px;box-shadow:0 8px 28px #0a3a5c40;max-width:min(94vw,640px);width:100%}
 h1{margin:0;font-size:clamp(26px,6.5vw,46px);line-height:1.1;text-align:center;color:#fff;text-shadow:0 3px 0 #0b5d94,0 6px 16px #0a3a5c80}
 h1 small{display:block;font-size:.5em;color:#ffe9a8;text-shadow:0 2px 0 #9a5b00,0 4px 10px #0a3a5c80;margin-top:4px}
 h2{margin:0 0 8px;font-size:18px;text-align:center}
-.btn{font:800 19px Tahoma,Arial;border:0;border-radius:18px;padding:14px 22px;color:#fff;background:linear-gradient(#35b6ff,#1583d6);box-shadow:0 5px 0 #0c5d9c,0 9px 16px #0a3a5c55;cursor:pointer;min-width:150px;touch-action:manipulation}
+.btn{font:800 19px Tahoma,Arial;border:0;border-radius:18px;padding:14px 22px;color:#fff;background:linear-gradient(#35b6ff,#1583d6);box-shadow:0 5px 0 #0c5d9c,0 9px 16px #0a3a5c55;cursor:pointer;min-width:150px;touch-action:pan-y}
 .btn:active{transform:translateY(3px);box-shadow:0 2px 0 #0c5d9c}
 .btn.o{background:linear-gradient(#ffb23d,#f27d0c);box-shadow:0 5px 0 #a95205,0 9px 16px #0a3a5c55}
 .btn.g{background:linear-gradient(#5fd77a,#25a84a);box-shadow:0 5px 0 #17702f,0 9px 16px #0a3a5c55}
 .btn.w{background:#fff;color:#0b4a7a;box-shadow:0 5px 0 #9fc4dc,0 9px 16px #0a3a5c40}
 .btn[disabled]{opacity:.5}
 .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;align-items:center;width:100%}
-input.t{font:700 20px Tahoma,Arial;padding:11px 14px;border-radius:14px;border:2px solid #9fc4dc;text-align:center;width:100%;max-width:260px;background:#fff;color:#0b2b45;user-select:text;-webkit-user-select:text;touch-action:manipulation}
+input.t{font:700 20px Tahoma,Arial;padding:11px 14px;border-radius:14px;border:2px solid #9fc4dc;text-align:center;width:100%;max-width:260px;background:#fff;color:#0b2b45;user-select:text;-webkit-user-select:text;touch-action:pan-y}
 input.code{letter-spacing:.3em;text-transform:uppercase;font-size:28px;direction:ltr}
-.chip{padding:10px 16px;border-radius:14px;background:#e6f3fb;border:3px solid transparent;font-weight:800;cursor:pointer;touch-action:manipulation}
+.chip{padding:10px 16px;border-radius:14px;background:#e6f3fb;border:3px solid transparent;font-weight:800;cursor:pointer;touch-action:pan-y}
 .chip.on{border-color:#1583d6;background:#fff;box-shadow:0 3px 10px #1583d640}
 .scarf{display:flex;align-items:center;gap:8px}
 .scarf i{width:22px;height:22px;border-radius:50%;display:inline-block;border:3px solid #fff;box-shadow:0 0 0 2px #0003}
 .isls{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;width:100%}
-.isl{width:min(30%,190px);min-width:132px;background:#e6f3fb;border:3px solid transparent;border-radius:16px;padding:6px;cursor:pointer;text-align:center;touch-action:manipulation}
+.isl{width:min(30%,190px);min-width:132px;background:#e6f3fb;border:3px solid transparent;border-radius:16px;padding:6px;cursor:pointer;text-align:center;touch-action:pan-y}
 .isl.on{border-color:#ff9a1f;background:#fff;box-shadow:0 4px 14px #ff9a1f55}
 .isl img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:11px;background:#9ec9e3;display:block}
 .isl b{display:block;margin-top:4px;font-size:15px}.isl span{font-size:12px;color:#456}
@@ -47,7 +48,7 @@ input.code{letter-spacing:.3em;text-transform:uppercase;font-size:28px;direction
 .bf{background:#fffe;border-radius:12px;padding:3px 8px;font-weight:900;font-size:15px;display:flex;gap:4px;align-items:center;box-shadow:0 3px 8px #0a3a5c40}
 #vg{position:fixed;inset:0;pointer-events:none;z-index:3;opacity:0;background:radial-gradient(ellipse at center,transparent 55%,#e0192b 130%)}
 #hb{position:absolute;top:calc(max(8px,env(safe-area-inset-top)) + 40px);left:50%;transform:translateX(-50%);display:flex;gap:10px;pointer-events:auto}
-#hb button{width:42px;height:42px;border-radius:50%;border:0;background:#fffe;font:900 18px Tahoma;color:#0b2b45;box-shadow:0 3px 10px #0a3a5c55;touch-action:manipulation;cursor:pointer}
+#hb button{width:42px;height:42px;border-radius:50%;border:0;background:#fffe;font:900 18px Tahoma;color:#0b2b45;box-shadow:0 3px 10px #0a3a5c55;touch-action:pan-y;cursor:pointer}
 #hb button.x{background:#ffe3e1;color:#c0262d}
 #fl{position:fixed;inset:0;pointer-events:none;z-index:3;opacity:0}
 #pz{position:fixed;inset:0;z-index:12;background:#0a3a5c88;display:none;align-items:center;justify-content:center;flex-direction:column;gap:14px;padding:16px}
@@ -79,6 +80,14 @@ input.code{letter-spacing:.3em;text-transform:uppercase;font-size:28px;direction
 @media (min-aspect-ratio:13/10){#sHome{align-items:flex-start;padding-inline-start:5%;}#sHome .card,#sHome .row{max-width:min(46vw,420px)}}
 @media (max-height:430px){.card{padding:8px 12px}h1{font-size:28px}.btn{padding:10px 18px;font-size:17px}.scr{gap:7px;padding-bottom:30px}.isl{min-width:112px}}
 </style>
+<script>(function(){var m=document.querySelector('meta[name=viewport]'),base='width=device-width,initial-scale=1,maximum-scale=1,minimum-scale=1,user-scalable=no,viewport-fit=cover';m.setAttribute('content',base);
+function fix(){m.setAttribute('content',base+',shrink-to-fit=no');setTimeout(function(){m.setAttribute('content',base)},60)}
+if(window.visualViewport)visualViewport.addEventListener('resize',function(){if(visualViewport.scale>1.01)fix()});
+var lt=0;document.addEventListener('touchend',function(e){var t=Date.now();if(t-lt<350&&e.target.tagName!=='INPUT')e.preventDefault();lt=t},{passive:false});
+document.addEventListener('touchstart',function(e){if(e.touches.length>1)e.preventDefault()},{passive:false});
+document.addEventListener('touchmove',function(e){if(e.target.tagName!=='INPUT'&&!(e.target.closest&&e.target.closest('.scr.on')))e.preventDefault()},{passive:false});
+['gesturestart','gesturechange','gestureend','dblclick'].forEach(function(n){document.addEventListener(n,function(e){e.preventDefault()},{passive:false})});
+})();</script>
 <canvas id=cv></canvas>
 <div id=load>جارٍ تجهيز الجزيرة…</div>
 <div id=toast></div>
