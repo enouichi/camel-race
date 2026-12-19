@@ -3,6 +3,7 @@ const http = require('http');
 const fs = require('fs');
 const path = require('path');
 const { WebSocketServer } = require('ws');
+const PG = require('./pg-room.js'); // غرف «جزيرة البطاريق»
 
 const PORT = process.env.PORT || 3000;
 const PUB = path.join(__dirname, 'public');
@@ -182,6 +183,7 @@ wss.on('connection', (ws) => {
 
     let m; try { m = JSON.parse(buf.toString()); } catch { return; }
     if (!m || typeof m !== 'object') return;
+    if (typeof m.t === 'string' && m.t.startsWith('pg_')) return PG.handle(ws, m);
 
     if (m.t === 'join' && !room) {
       const name = String(m.room || '').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 16);
@@ -204,6 +206,7 @@ wss.on('connection', (ws) => {
   });
 
   ws.on('close', () => {
+    PG.onClose(ws);
     if (!room) return;
     const set = rooms.get(room);
     if (set) { set.delete(ws); if (!set.size) rooms.delete(room); }
