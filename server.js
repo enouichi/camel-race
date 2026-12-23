@@ -9,7 +9,7 @@ const PORT = process.env.PORT || 3000;
 const PUB = path.join(__dirname, 'public');
 const TYPES = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
-  '.css': 'text/css; charset=utf-8', '.png': 'image/png', '.jpg': 'image/jpeg',
+  '.css': 'text/css; charset=utf-8', '.png': 'image/png', '.jpg': 'image/jpeg', '.mp3': 'audio/mpeg', '.glb': 'model/gltf-binary',
   '.svg': 'image/svg+xml', '.ico': 'image/x-icon', '.json': 'application/json'
 };
 
@@ -157,10 +157,15 @@ const server = http.createServer((req, res) => {
   if (!file.startsWith(PUB)) { res.writeHead(403); return res.end(); }
   fs.readFile(file, (err, data) => {
     if (err) { res.writeHead(404); return res.end('not found'); }
-    res.writeHead(200, {
-      'Content-Type': TYPES[path.extname(file)] || 'application/octet-stream',
-      'Cache-Control': 'no-cache'
-    });
+    const ct = TYPES[path.extname(file)] || 'application/octet-stream';
+    const rg = /^bytes=(\d*)-(\d*)$/.exec(req.headers.range || '');
+    if (rg && (rg[1] || rg[2])) {                       // دعم Range للصوت (سفاري والجوال)
+      let a = rg[1] ? +rg[1] : Math.max(0, data.length - +rg[2]), b = rg[1] && rg[2] ? Math.min(+rg[2], data.length - 1) : data.length - 1;
+      if (a > b || a >= data.length) { res.writeHead(416, { 'Content-Range': 'bytes */' + data.length }); return res.end(); }
+      res.writeHead(206, { 'Content-Type': ct, 'Cache-Control': 'no-cache', 'Accept-Ranges': 'bytes', 'Content-Range': 'bytes ' + a + '-' + b + '/' + data.length, 'Content-Length': b - a + 1 });
+      return res.end(data.subarray(a, b + 1));
+    }
+    res.writeHead(200, { 'Content-Type': ct, 'Cache-Control': 'no-cache', 'Accept-Ranges': 'bytes' });
     res.end(data);
   });
 });
