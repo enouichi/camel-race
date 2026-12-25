@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl"><head><meta charset="utf-8"><script id="__pz">(function(){
+<html lang="ar" dir="rtl"><head><script>try{Object.defineProperty(window,"devicePixelRatio",{get:function(){return 1}})}catch(e){}</script><meta charset="utf-8"><script id="__pz">(function(){
 var realRaf=window.requestAnimationFrame.bind(window),pnow=performance.now.bind(performance),dnow=Date.now.bind(Date),paused=false,t0=0,off=0,q=[],ACs=[];
 performance.now=function(){return pnow()-off-(paused?pnow()-t0:0)};
 Date.now=function(){return dnow()-off-(paused?pnow()-t0:0)};
@@ -38,7 +38,7 @@ function init(){
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();</script>
 <title>اصطد الأرنب</title>
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,minimum-scale=1,user-scalable=no,viewport-fit=cover">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800;900&display=swap" rel="stylesheet">
 <style>
 :root{--gold:#ffd27a;--aqua:#ffc48c}
@@ -102,7 +102,7 @@ button.btn2{font:inherit;display:block;width:100%;margin:6px 0 0;padding:9px;bor
 #banner.on{opacity:1;transform:scale(1)}
 #banner b{display:block;font-size:clamp(40px,12vw,96px);font-weight:900;color:#ffe08a;text-shadow:0 5px 26px rgba(0,0,0,.85),0 0 40px rgba(255,170,60,.7)}
 #banner span{display:block;font-size:clamp(15px,3.6vw,26px);font-weight:800;text-shadow:0 2px 10px #000}
-</style></head><body>
+</style><script src="home-fix.js"></script><link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"></head><body>
 <canvas id="c"></canvas>
 <div id="hud" hidden>
  <div class="box"><small>النقاط</small><b id="sc">0</b></div>
@@ -118,7 +118,7 @@ button.btn2{font:inherit;display:block;width:100%;margin:6px 0 0;padding:9px;bor
  <div class="badge">اصطد الأرنب قبل أن يختفي! 🐰</div>
  <ul>
   <li>يخرج <b>الأرنب</b> فجأة من الثقوب — اضغط عليه فور ظهوره.</li>
-  <li>لديك <b>30 ثانية</b> و<b>3 محاولات ❤️</b>. اصطد <b>10 أرانب</b> لتنتقل فوراً للمرحلة التالية!</li>
+  <li>لديك <b>30 ثانية</b> و<b>محاولات بلا حدود ♾️</b>. اصطد <b>10 أرانب</b> لتنتقل فوراً للمرحلة التالية!</li>
   <li>كل أرنب يهرب منك يأخذ <b>قلباً ونقطة</b> ويضحك عليك 😜 — وانتبه من <b>الأرنب اللص 🥕</b> الذي يسرق الجزرة!</li>
   <li>كلما مرّ الوقت ازدادت <b>سرعة</b> الظهور وازداد التحدّي.</li>
   <li>الأرنب <b>الذهبي ✨</b> نادر ويمنحك نقاطاً مضاعفة، والصيدات المتتالية ترفع المضاعف.</li>
@@ -425,21 +425,20 @@ function drawMallet(g,x,y,t){ // fishing net swing, t: 0..1
 function spawn(h,gold){
  h.st='up';h.t0=tNow;h.hit=false;h.type=gold===2?2:(gold?1:0);
  var p=state==='play'?clamp((tNow-startT)/(GAME_T*1000),0,1):.25;
- var LV0=LEVELS[lvIdx];h.dur=lerp(LV0.dur[0],LV0.dur[1],Math.pow(p,.85))*rnd(.94,1.08)*(h.type===2?.88:1);
- h.rise=lerp(240,170,p);h.sink=lerp(260,200,p);addParts(h.x,h.y,5,'dust');
+ var LV0=LEVELS[lvIdx];h.dur=lerp(LV0.dur[0],LV0.dur[1],Math.pow(p,.85))*.66*rnd(.94,1.06)*(h.type===2?.88:1);
+ h.rise=lerp(150,105,p);h.sink=lerp(170,120,p);addParts(h.x,h.y,5,'dust');
  h.look=rnd(-1,1);
  if(state==='play')SFX.pop();
 }
 var LAU=['هاها! 😜','لن تمسكني!','أنا أسرع! 😝','ههههه 🤭','فاتتك! 😜'];
-function showLives(){var t='';for(var i=0;i<3;i++)t+=i<lives?'❤️':'🖤';$('lf').textContent=t}
+function showLives(){$('lf').textContent='♾️ بلا حدود'}
 function escapeRabbit(h){
- esc++;combo=0;updCombo();lives=Math.max(0,lives-1);score=Math.max(0,score-1);$('sc').textContent=score;showLives();
+ esc++;combo=0;updCombo();lives=Math.max(1,lives-1);score=Math.max(0,score-1);$('sc').textContent=score;showLives();
  var thief=h.type===2;
  popText(h.x,h.y-U*h.s*1.1,LAU[Math.floor(Math.random()*LAU.length)],'#ffb0d8',1.5);
  if(thief)popText(h.x,h.y-U*h.s*1.6,'سرق الجزرة! 🥕','#ffc266',1.3);
- popText(h.x+U*.5,h.y-U*h.s*.5,'-1 ❤️','#ff7a7a',1.1);
+ popText(h.x+U*.5,h.y-U*h.s*.5,'-1','#ff7a7a',1.1);
  SFX.laugh();SFX.esc();shake=4;
- if(lives<=0)setTimeout(function(){finish(false,'lives')},500);
 }
 function prog(){return clamp((tNow-startT)/(GAME_T*1000),0,1)}
 function height(h){ // 0..1 popped-out amount
@@ -450,7 +449,7 @@ function height(h){ // 0..1 popped-out amount
  if(a<h.dur-h.sink)return 1;
  var k2=(a-(h.dur-h.sink))/h.sink;return clamp(1-k2*k2*(3-2*k2),0,1)
 }
-function maxConc(p){var l=LEVELS[lvIdx];return p>=l.c4?4:p>=l.c3?3:p>=l.c2?2:1}
+function maxConc(p){var l=LEVELS[lvIdx];return p>=l.c4*.55?4:p>=l.c3*.55?3:p>=l.c2*.55?2:1}
 function update(dt){
  var p=prog();
  // expire
@@ -465,7 +464,7 @@ function update(dt){
   if(tNow-lastSpawn>=nextGap&&live<maxConc(p)){
    var free=holes.filter(function(h){return h.on&&h.st==='idle'&&tNow-h.hide>420});
    if(free.length){var h2=free[Math.floor(Math.random()*free.length)];
-    spawn(h2,(Math.random()<LEVELS[lvIdx].gold)?true:((Math.random()<LEVELS[lvIdx].th)?2:false));lastSpawn=tNow;nextGap=lerp(LEVELS[lvIdx].gap[0],LEVELS[lvIdx].gap[1],Math.pow(p,.8))*rnd(.8,1.2)}
+    spawn(h2,(Math.random()<LEVELS[lvIdx].gold)?true:((Math.random()<LEVELS[lvIdx].th)?2:false));lastSpawn=tNow;nextGap=lerp(LEVELS[lvIdx].gap[0],LEVELS[lvIdx].gap[1],Math.pow(p,.8))*.68*rnd(.8,1.2)}
   }
   var left=Math.max(0,GAME_T-(tNow-startT)/1000);
   var ls=Math.ceil(left);
