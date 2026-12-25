@@ -40,12 +40,12 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <meta charset="utf-8">
 <title>سباق الجِمال</title>
 <meta name="claude:search" content="لعبة سباق جمال في الصحراء بجرافيك ثنائي الأبعاد وصوت، مع أفق دبي عند الغروب. اضغط بسرعة لتجري، واستخدم الدفعة للتفوق. العب ضد الكمبيوتر أو أنشئ غرفة بكود وشارك حتى 6 لاعبين. تشبه ألعاب السباق الجماعية في المهرجانات.">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,minimum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800&display=swap" rel="stylesheet">
 <style>
 :root{--gold:#ffc15e;--gold2:#ff9d3d;--bg:#1b1446;--tx:#fff}
 *{box-sizing:border-box}
-html,body{height:100%;margin:0;background:#2a1a40 url(camel3d/bg.webp) center/cover no-repeat;color:var(--tx);font-family:Cairo,Tahoma,sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;background:var(--bg);color:var(--tx);font-family:Cairo,Tahoma,sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
 canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
 .panel{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);width:min(92vw,420px);max-height:92vh;overflow:auto;background:linear-gradient(160deg,rgba(44,22,88,.8),rgba(18,8,44,.86));backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);border:1px solid rgba(255,193,94,.5);border-radius:26px;padding:24px 22px;text-align:center;box-shadow:0 24px 70px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.18);animation:pin .5s cubic-bezier(.2,1.2,.3,1)}
 @keyframes pin{from{opacity:0;transform:translate(-50%,-46%) scale(.94)}}
@@ -119,8 +119,7 @@ input::placeholder{color:rgba(255,255,255,.4)}
 @media (min-width:700px) and (min-height:500px){.panel{width:min(86vw,560px);padding:34px 32px}h1{font-size:46px}.panel button{font-size:20px;padding:15px}.lbl{font-size:16px}.badge{font-size:16px}#lb{width:250px;top:calc(env(safe-area-inset-top,0px) + 74px)}.lr{font-size:17px;padding:7px 12px 9px}#rk{font-size:40px;left:24px;bottom:calc(env(safe-area-inset-bottom,0px) + 70px)}#sp{font-size:21px;left:24px}#bst{width:150px;height:150px;font-size:21px;right:28px;bottom:calc(env(safe-area-inset-bottom,0px) + 22px)}#tip{font-size:19px}}
 
 .panel{max-height:94vh;overflow-y:auto;scrollbar-width:none}.panel::-webkit-scrollbar{display:none}
-</style><style>#c{display:none!important}</style>
-<script src="home-fix.js"></script><link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"></head><body>
+</style></head><body>
 <canvas id="c"></canvas>
 <button id="mt">🔊</button>
 <div id="hud"><div id="lb"></div><div id="rk"></div><div id="sp"></div><div id="big"></div><div id="tip">اضغط بسرعة · B دفعة · ↑ قفز · اجمع ⚡</div><button id="bst">دفعة<br>⚡</button><button id="jmp">قفز<br>⤴</button><div id="tmr"></div></div>
@@ -536,23 +535,4 @@ function render(dt){
 let last=performance.now();
 function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;tm+=dt;if(sim&&race&&race.ph!=='end')simStep(dt);render(dt);requestAnimationFrame(frame)}
 requestAnimationFrame(frame);
-</script><script id="__hl">(function(){var ids=["menu","end","start","over"];var css="display:block;margin:10px auto 0;text-align:center;font:700 13px Cairo,Tahoma,sans-serif;color:#ffe2a0;text-decoration:none;opacity:.9";ids.forEach(function(i){var e=document.getElementById(i);if(!e||e.querySelector(".__hl"))return;var a=document.createElement("a");a.className="__hl";a.href="index.html";a.textContent="\u2302  \u0627\u0644\u0642\u0627\u0626\u0645\u0629 \u0627\u0644\u0631\u0626\u064a\u0633\u064a\u0629 \u0644\u0644\u0623\u0644\u0639\u0627\u0628";a.style.cssText=css;e.appendChild(a)})})();</script><script id="__h3">
-(function(){
- window.H3HOST={tone:(...a)=>tone(...a),nz:(...a)=>nz(...a),ac:()=>ac(),isMuted:()=>muted,toggleMute:()=>document.getElementById('mt').click(),
-  get myId(){return myId},nameOf:()=>nameOf(),diff:()=>diff,roomState:()=>roomState,
-  enter3:async c=>{try{if(!roomNs)return null;const r=await roomNs.join('camelh'+String(c).toLowerCase());return r||roomNs}catch(e){return null}},
-  toMenu:()=>{screen='menu';show('menu');document.getElementById('mt').style.zIndex=''}};
- ['chips','cchips'].forEach(id=>{const e=document.getElementById(id);if(e){e.style.display='none';const l=e.previousElementSibling;if(l&&l.classList.contains('lbl'))l.style.display='none'}});
- let loading=false;
- function go(mode,code){cv.style.display='none';screen='h3';show('h3');document.getElementById('mt').style.zIndex=60;window.H3.open(mode,code)}
- function launch(mode,code){ac();if(window.H3){go(mode,code);return}if(loading)return;loading=true;
-  const m=document.getElementById('msg');if(m)m.textContent='جارٍ تحميل السباق…';
-  const s=document.createElement('script');s.src='camel3d/h3.js';
-  s.onload=()=>{loading=false;if(m)m.textContent='';go(mode,code)};s.onerror=()=>{loading=false;if(m)m.textContent='تعذّر التحميل · حاول مجدداً'};
-  document.head.appendChild(s)}
- const B=(id,f)=>{const e=document.getElementById(id);if(e)e.onclick=f};
- B('solo',()=>launch('solo'));B('champ',()=>launch('champ'));B('mk',()=>launch('create'));
- B('jn',()=>{const c=(document.getElementById('cin').value||'').trim();if(c.length<4){const m=document.getElementById('msg');if(m)m.textContent='اكتب رمز الغرفة (4 خانات)';return}launch('join',c)});
-})();
-</script>
-</body></html>
+</script><script id="__hl">(function(){var ids=["menu","end","start","over"];var css="display:block;margin:10px auto 0;text-align:center;font:700 13px Cairo,Tahoma,sans-serif;color:#ffe2a0;text-decoration:none;opacity:.9";ids.forEach(function(i){var e=document.getElementById(i);if(!e||e.querySelector(".__hl"))return;var a=document.createElement("a");a.className="__hl";a.href="index.html";a.textContent="\u2302  \u0627\u0644\u0642\u0627\u0626\u0645\u0629 \u0627\u0644\u0631\u0626\u064a\u0633\u064a\u0629 \u0644\u0644\u0623\u0644\u0639\u0627\u0628";a.style.cssText=css;e.appendChild(a)})})();</script></body></html>
