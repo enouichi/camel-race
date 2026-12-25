@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
-<head><script id="__pz">(function(){
+<head><script>try{Object.defineProperty(window,"devicePixelRatio",{get:function(){return 1}})}catch(e){}</script><script id="__pz">(function(){
 var realRaf=window.requestAnimationFrame.bind(window),pnow=performance.now.bind(performance),dnow=Date.now.bind(Date),paused=false,t0=0,off=0,q=[],ACs=[];
 performance.now=function(){return pnow()-off-(paused?pnow()-t0:0)};
 Date.now=function(){return dnow()-off-(paused?pnow()-t0:0)};
@@ -40,7 +40,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 })();</script>
 
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,minimum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>هروب الغزالة</title>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800;900&display=swap" rel="stylesheet">
 <style>
@@ -86,7 +86,7 @@ body.warn .vig{box-shadow:inset 0 0 90px rgba(255,40,40,.35);animation:wp 1s inf
 #frec{color:#7dffcf;font-weight:800;min-height:22px;font-size:14px}
 #nogl{display:none}
 </style>
-</head>
+<script src="home-fix.js"></script><link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"></head>
 <body>
 <canvas id="c"></canvas>
 <div class="vig"></div>
@@ -703,10 +703,10 @@ window.__t60={left:function(){return left},set:function(v){left=v}};
 })();</script><script id="__tps">(function(){
 var CFG={"L": [], "R": [null, {"key": "ArrowUp", "code": "ArrowUp", "kc": 38, "i": "▲", "t": "فوق"}, null, {"key": "ArrowLeft", "code": "ArrowLeft", "kc": 37, "i": "◀", "t": "يسار"}, {"key": "ArrowDown", "code": "ArrowDown", "kc": 40, "i": "▼", "t": "تحت"}, {"key": "ArrowRight", "code": "ArrowRight", "kc": 39, "i": "▶", "t": "يمين"}], "Rc": 3};
 var touch=('ontouchstart' in window)||(navigator.maxTouchPoints>0)||(window.matchMedia&&matchMedia('(pointer:coarse)').matches);
-if(!touch&&location.search.indexOf('touch=1')<0)return;
+/* always on */
 var css=document.createElement('style');
-css.textContent='#__tp{position:fixed;left:0;right:0;bottom:0;z-index:60;pointer-events:none;display:none;direction:ltr;padding:0 max(14px,env(safe-area-inset-left,0px)) max(14px,env(safe-area-inset-bottom,0px)) max(14px,env(safe-area-inset-right,0px));justify-content:space-between;align-items:flex-end;-webkit-user-select:none;user-select:none;touch-action:none}'
-+'#__tp.on{display:flex}#__tp .g:first-child{margin-left:64px}#__tp .g i{display:block;width:clamp(62px,13vmin,96px);height:clamp(62px,13vmin,96px)}#__tp .g{display:grid;gap:10px;pointer-events:none}'
+css.textContent='#__tp{position:fixed;left:0;right:0;bottom:0;z-index:60;pointer-events:none;display:none;direction:ltr;padding:0 max(14px,env(safe-area-inset-left,0px)) max(14px,env(safe-area-inset-bottom,0px)) max(14px,env(safe-area-inset-right,0px));justify-content:center;gap:34px;align-items:flex-end;-webkit-user-select:none;user-select:none;touch-action:none}'
++'#__tp.on{display:flex}#__tp .g:first-child{margin-left:0}#__tp .g i{display:block;width:clamp(62px,13vmin,96px);height:clamp(62px,13vmin,96px)}#__tp .g{display:grid;gap:10px;pointer-events:none}'
 +'#__tp button{pointer-events:auto;touch-action:none;-webkit-tap-highlight-color:transparent;width:clamp(62px,13vmin,96px);height:clamp(62px,13vmin,96px);border-radius:22px;border:1.5px solid rgba(255,255,255,.5);background:linear-gradient(145deg,rgba(255,255,255,.26),rgba(255,255,255,.07));color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6);font:800 12px/1.1 Cairo,Tahoma,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:0;backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);box-shadow:0 4px 16px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.45)}'
 +'#__tp button b{font-size:clamp(26px,6.2vmin,40px);line-height:1;font-weight:900}#__tp button span{font-size:clamp(11px,2.5vmin,15px)}'
 +'#__tp button.on{background:rgba(255,255,255,.5);border-color:#fff;transform:scale(.94)}'
